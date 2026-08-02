@@ -12,18 +12,31 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
 };
 
-// Check if config is present (only in dev to catch common .env issues)
-if (process.env.NODE_ENV === 'development') {
-  const missingVars = Object.entries(firebaseConfig).filter(([_, v]) => !v).map(([k]) => k);
-  if (missingVars.length > 0) {
-    console.warn(`[Firebase] Missing configuration for: ${missingVars.join(', ')}. Did you restart your dev server after adding .env.local?`);
-  }
+// Firebase is only usable when the essential config is present. When it is
+// missing (e.g. no .env.local), degrade gracefully instead of throwing at
+// import time — otherwise a single missing env var takes down every page,
+// because this module is imported (via AuthContext) into the root layout.
+const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+if (process.env.NODE_ENV === 'development' && !isFirebaseConfigured) {
+  const missingVars = Object.entries(firebaseConfig).filter(([, v]) => !v).map(([k]) => k);
+  console.warn(
+    `[Firebase] Missing configuration for: ${missingVars.join(', ')}. ` +
+    `Add them to .env.local (see .env.local.example) to enable the contact form, ` +
+    `blog CMS, chatbot leads and the admin panel. The site still renders without them.`
+  );
 }
 
-// Initialize Firebase
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-const db = getFirestore(app);
-const auth = getAuth(app);
-const storage = getStorage(app);
+let app = null;
+let db = null;
+let auth = null;
+let storage = null;
 
-export { app, db, auth, storage };
+if (isFirebaseConfigured) {
+  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+  db = getFirestore(app);
+  auth = getAuth(app);
+  storage = getStorage(app);
+}
+
+export { app, db, auth, storage, isFirebaseConfigured };

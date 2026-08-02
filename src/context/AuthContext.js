@@ -11,6 +11,12 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        // When Firebase isn't configured, don't block rendering — just show the
+        // site as a logged-out visitor instead of hanging on `loading`.
+        if (!auth) {
+            setLoading(false);
+            return;
+        }
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             if (user) {
                 // To keep it simple for now, we'll hardcode allowed admin emails

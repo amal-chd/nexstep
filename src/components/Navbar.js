@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import Logo from './Logo';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -31,8 +32,8 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="container nav-container">
         {/* Logo */}
-        <Link href="/" className="nav-logo">
-          <img src="/images/logo.png" alt="NexStep Europe" />
+        <Link href="/" className="nav-logo" aria-label="NexStep Europe — Home">
+          <Logo size={46} />
         </Link>
 
         {/* Navigation Menu (Desktop) */}
@@ -108,7 +109,7 @@ export default function Navbar() {
         <div style={{ padding: '25px', display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
           {/* Close Button Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px', paddingBottom: '20px', borderBottom: '1px solid var(--border-color)' }}>
-            <span style={{ fontWeight: '800', color: 'var(--brand-primary)', fontSize: '20px' }}>NexStep</span>
+            <Logo size={38} />
             <button
               type="button"
               onClick={() => setIsMobileOpen(false)}

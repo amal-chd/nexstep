@@ -31,6 +31,11 @@ export default function ContactPage() {
       return;
     }
 
+    if (!db) {
+      setStatus({ loading: false, success: false, error: 'Online submissions are temporarily unavailable. Please email karriere@nexstepeurope.de or call +91 9847 300 744.' });
+      return;
+    }
+
     setStatus({ loading: true, success: false, error: null });
 
     try {
@@ -176,7 +181,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 style={{ marginBottom: '5px' }}>Email Us</h4>
-                  <a href="mailto:info@nexstepeurope.de" style={{ color: 'var(--brand-primary)', fontWeight: '700' }}>info@nexstepeurope.de</a>
+                  <a href="mailto:karriere@nexstepeurope.de" style={{ color: 'var(--brand-primary)', fontWeight: '700' }}>karriere@nexstepeurope.de</a>
                 </div>
               </div>
 

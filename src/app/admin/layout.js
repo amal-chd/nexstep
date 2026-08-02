@@ -102,7 +102,7 @@ export default function AdminLayout({ children }) {
         <div style={{ padding: '1.5rem', borderTop: '1px solid var(--border-glass)' }}>
           <button 
             onClick={async () => {
-              await signOut(auth);
+              if (auth) await signOut(auth);
               router.push('/admin/login');
             }}
             style={{

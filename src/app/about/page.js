@@ -62,7 +62,7 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                 style={{ background: 'white', padding: '35px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-sm)', textAlign: 'center' }}>
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(0,177,176,0.1)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+                <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
                   {v.icon}
                 </div>
                 <h3 style={{ fontSize: '20px', marginBottom: '10px' }}>{v.title}</h3>

@@ -16,6 +16,10 @@ export default function AdminLoginPage() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (!auth) {
+      setError("Admin login is unavailable — Firebase is not configured. Add credentials to .env.local.");
+      return;
+    }
     setLoading(true);
     setError(null);
     try {

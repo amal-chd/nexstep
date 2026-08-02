@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import Logo from './Logo';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -28,8 +29,8 @@ export default function Footer() {
         <div className="container footer-grid">
           {/* Newsletter / Brand */}
           <div className="footer-col" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <Link href="/">
-              <img src="/images/logo.png" alt="NexStep Europe" style={{ height: '55px', objectFit: 'contain', filter: 'brightness(0) invert(1)', alignSelf: 'flex-start' }} />
+            <Link href="/" aria-label="NexStep Europe — Home" style={{ alignSelf: 'flex-start' }}>
+              <Logo variant="dark" size={52} />
             </Link>
             <p style={{ fontSize: '13px', lineHeight: '1.8', color: 'rgba(255,255,255,0.7)' }}>
               Step Into Your Future — Your trusted partner for Nursing Ausbildung and Nurse Recruitment in Germany. We guide you from language training to placement.
@@ -104,7 +105,7 @@ export default function Footer() {
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
                 <Mail size={18} color="var(--brand-secondary)" style={{ flexShrink: 0 }} />
-                <a href="mailto:info@nexstepeurope.de" style={{ fontSize: '14px' }}>info@nexstepeurope.de</a>
+                <a href="mailto:karriere@nexstepeurope.de" style={{ fontSize: '14px' }}>karriere@nexstepeurope.de</a>
               </div>
             </div>
           </div>

@@ -78,7 +78,7 @@ export default function CoursesPage() {
                 style={{ background: 'white', padding: '35px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-sm)', borderTop: '4px solid var(--brand-secondary)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                   <h3 style={{ fontSize: '22px', color: 'var(--brand-primary)' }}>{year.year}</h3>
-                  <span style={{ background: 'rgba(0,177,176,0.1)', color: 'var(--brand-secondary)', padding: '5px 12px', borderRadius: '20px', fontSize: '13px', fontWeight: '600' }}>{year.stipend}</span>
+                  <span style={{ background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', padding: '5px 12px', borderRadius: '20px', fontSize: '13px', fontWeight: '600' }}>{year.stipend}</span>
                 </div>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {year.topics.map((topic, j) => (

@@ -60,8 +60,8 @@ export default function Chatbot() {
         setMessages(prev => [...prev, botMsg]);
         setStep(prev => prev + 1);
         
-        if (step === stepsFlow.length - 1) {
-          // Final step reached, save to Firestore
+        if (step === stepsFlow.length - 1 && db) {
+          // Final step reached, save to Firestore (only when Firebase is configured)
           try {
             await addDoc(collection(db, 'inquiries'), {
               fullName: newFormData.name,
@@ -98,7 +98,7 @@ export default function Chatbot() {
           background: 'linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))',
           color: 'white',
           border: 'none',
-          boxShadow: '0 10px 30px rgba(0, 177, 176, 0.5)',
+          boxShadow: '0 12px 30px rgba(20, 32, 63, 0.4)',
           cursor: 'pointer',
           display: isOpen ? 'none' : 'flex',
           alignItems: 'center',
@@ -136,7 +136,7 @@ export default function Chatbot() {
       >
         {/* Header */}
         <div style={{
-          background: 'linear-gradient(135deg, var(--brand-primary), #1a3070)',
+          background: 'linear-gradient(135deg, var(--brand-navy), var(--brand-primary))',
           padding: '1rem 1.5rem',
           display: 'flex',
           justifyContent: 'space-between',

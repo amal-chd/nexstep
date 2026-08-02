@@ -37,6 +37,7 @@ export default function BlogPage() {
 
   useEffect(() => {
     const fetchBlogs = async () => {
+      if (!db) { setArticles(staticArticles); setLoading(false); return; } // Firebase not configured
       try {
         const q = query(collection(db, 'blogs'), orderBy('createdAt', 'desc'));
         const querySnapshot = await getDocs(q);

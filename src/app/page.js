@@ -20,6 +20,7 @@ export default function Home() {
 
   useEffect(() => {
     const fetchBlogs = async () => {
+      if (!db) return; // Firebase not configured — keep the static fallback posts
       try {
         const q = query(collection(db, 'blogs'), orderBy('createdAt', 'desc'), limit(3));
         const snapshot = await getDocs(q);
@@ -42,6 +43,10 @@ export default function Home() {
     e.preventDefault();
     if (!contactForm.fullName || !contactForm.phone) {
       setContactStatus({ ...contactStatus, error: 'Full name and phone are required.' });
+      return;
+    }
+    if (!db) {
+      setContactStatus({ loading: false, success: false, error: 'Online submissions are temporarily unavailable. Please email karriere@nexstepeurope.de or call +91 9847 300 744.' });
       return;
     }
     setContactStatus({ loading: true, success: false, error: null });
@@ -320,7 +325,7 @@ export default function Home() {
               </div>
               <div style={{ display: 'flex', gap: '15px' }}>
                 <div style={{ background: 'var(--brand-secondary)', color: 'white', padding: '10px', borderRadius: '50%', height: '40px', width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Mail size={20} /></div>
-                <div><h4 style={{ fontSize: '14px' }}>Email Us</h4><p style={{ color: 'var(--text-gray)', fontSize: '14px' }}>info@nexstepeurope.de</p></div>
+                <div><h4 style={{ fontSize: '14px' }}>Email Us</h4><p style={{ color: 'var(--text-gray)', fontSize: '14px' }}>karriere@nexstepeurope.de</p></div>
               </div>
             </div>
           </div>

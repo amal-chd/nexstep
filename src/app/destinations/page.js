@@ -64,7 +64,7 @@ export default function DestinationsPage() {
             {whyGermany.map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
                 style={{ display: 'flex', gap: '18px', alignItems: 'flex-start' }}>
-                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'rgba(0,177,176,0.1)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {item.icon}
                 </div>
                 <div>
@@ -92,7 +92,7 @@ export default function DestinationsPage() {
                   <h3 style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <MapPin size={18} color="var(--brand-secondary)" /> {city.name}
                   </h3>
-                  <span style={{ background: 'rgba(0,177,176,0.1)', color: 'var(--brand-secondary)', padding: '4px 10px', borderRadius: '15px', fontSize: '12px', fontWeight: '600' }}>
+                  <span style={{ background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', padding: '4px 10px', borderRadius: '15px', fontSize: '12px', fontWeight: '600' }}>
                     {city.openings} jobs
                   </span>
                 </div>
