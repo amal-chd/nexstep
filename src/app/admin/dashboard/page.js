@@ -52,18 +52,18 @@ export default function AdminDashboard() {
   return (
     <div style={{ animation: 'fadeIn 0.5s ease-out' }}>
       {/* Welcome Banner */}
-      <div style={{ 
-        background: 'linear-gradient(135deg, var(--brand-primary) 0%, #1a3070 100%)', 
-        padding: '40px', 
-        borderRadius: '24px', 
-        color: 'white', 
-        marginBottom: '40px',
-        boxShadow: '0 20px 40px rgba(18, 33, 90, 0.15)',
+      <div style={{
+        background: 'linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-navy) 100%)',
+        padding: 'clamp(28px, 5vw, 40px)',
+        borderRadius: '24px',
+        color: 'white',
+        marginBottom: '32px',
+        boxShadow: '0 20px 40px rgba(20, 32, 63, 0.18)',
         position: 'relative',
         overflow: 'hidden'
       }}>
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <h2 style={{ fontSize: '32px', fontWeight: '800', marginBottom: '10px' }}>Welcome back, Admin 👋</h2>
+          <h2 style={{ fontSize: 'clamp(24px, 5vw, 32px)', fontWeight: '800', marginBottom: '10px', color: 'white' }}>Welcome back, Admin 👋</h2>
           <p style={{ fontSize: '16px', opacity: 0.9, maxWidth: '600px' }}>
             Your study abroad platform is performing well today. You have <strong>{stats.newInquiries} new leads</strong> waiting for your attention.
           </p>
@@ -80,14 +80,14 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '25px', marginBottom: '40px' }}>
+      <div className="admin-stat-grid" style={{ marginBottom: '32px' }}>
         {[
           { label: 'Total Inquiries', value: stats.totalInquiries, icon: <Users />, color: '#4361ee' },
           { label: 'New Leads', value: stats.newInquiries, icon: <TrendingUp />, color: '#10b981' },
           { label: 'Chatbot Leads', value: stats.chatbotLeads, icon: <MessageSquare />, color: '#0ea5e9' },
-          { label: 'Published Blogs', value: stats.totalBlogs, icon: <Newspaper />, color: '#f59e0b' }
+          { label: 'Published Blogs', value: stats.totalBlogs, icon: <Newspaper />, color: '#C6A15B' }
         ].map((item, idx) => (
-          <div key={idx} style={{ background: 'white', padding: '25px', borderRadius: '20px', border: '1px solid #f1f5f9', boxShadow: '0 4px 12px rgba(0,0,0,0.02)' }}>
+          <div key={idx} className="admin-card" style={{ padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '15px' }}>
               <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: `${item.color}15`, color: item.color }}>{item.icon}</div>
             </div>
@@ -97,9 +97,9 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '30px' }}>
+      <div className="admin-main-grid">
         {/* Recent Inquiries List */}
-        <div style={{ background: 'white', padding: '30px', borderRadius: '24px', border: '1px solid #f1f5f9' }}>
+        <div className="admin-card" style={{ padding: '28px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '25px' }}>
             <h3 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--brand-primary)' }}>Quick Inbox</h3>
             <Link href="/admin/inquiries" style={{ color: 'var(--brand-secondary)', fontWeight: '600', fontSize: '14px' }}>View All</Link>
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
 
         {/* Lead Analytics Card */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
-          <div style={{ background: 'white', padding: '30px', borderRadius: '24px', border: '1px solid #f1f5f9' }}>
+          <div className="admin-card" style={{ padding: '28px' }}>
             <h3 style={{ fontSize: '20px', fontWeight: '800', color: 'var(--brand-primary)', marginBottom: '25px' }}>Source Breakdown</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div>
@@ -145,7 +145,7 @@ export default function AdminDashboard() {
                   <span style={{ color: 'var(--brand-secondary)', fontWeight: '700' }}>{Math.round((stats.chatbotLeads / (stats.totalInquiries || 1)) * 100)}%</span>
                 </div>
                 <div style={{ height: '8px', background: '#f1f5f9', borderRadius: '4px', overflow: 'hidden' }}>
-                  <div style={{ width: `${(stats.chatbotLeads / (stats.totalInquiries || 1)) * 100}%`, height: '100%', background: 'linear-gradient(90deg, #00B1B0 0%, #00d2d3 100%)' }}></div>
+                  <div style={{ width: `${(stats.chatbotLeads / (stats.totalInquiries || 1)) * 100}%`, height: '100%', background: 'linear-gradient(90deg, var(--brand-secondary) 0%, #D8BE86 100%)' }}></div>
                 </div>
               </div>
               <div>

@@ -11,6 +11,7 @@ export default function BlogsPage() {
   const [blogs, setBlogs] = useState([]);
   const [blogForm, setBlogForm] = useState({ title: '', image: '', excerpt: '' });
   const [blogLoading, setBlogLoading] = useState(false);
+  const [notice, setNotice] = useState(null); // { type: 'success' | 'error', text }
 
   useEffect(() => {
     if (!user || !user.isAdmin) return;
@@ -27,17 +28,18 @@ export default function BlogsPage() {
     e.preventDefault();
     if (!blogForm.title) return;
     setBlogLoading(true);
+    setNotice(null);
     try {
       await addDoc(collection(db, 'blogs'), {
         ...blogForm,
-        img: blogForm.image || '/images/blog_1.png', 
+        img: blogForm.image || '/images/blog_1.png',
         createdAt: serverTimestamp()
       });
       setBlogForm({ title: '', image: '', excerpt: '' });
-      alert("Blog post published successfully!");
+      setNotice({ type: 'success', text: 'Article published successfully.' });
     } catch (err) {
       console.error("Error creating blog:", err);
-      alert("Failed to publish blog.");
+      setNotice({ type: 'error', text: 'Failed to publish. Please try again.' });
     } finally {
       setBlogLoading(false);
     }
@@ -61,7 +63,7 @@ export default function BlogsPage() {
   }
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '30px', animation: 'fadeIn 0.5s ease-out' }}>
+    <div className="admin-blog-grid" style={{ animation: 'fadeIn 0.5s ease-out' }}>
       
       {/* Blog List */}
       <div>
@@ -158,10 +160,24 @@ export default function BlogsPage() {
               />
             </div>
 
-            <button 
-              type="submit" 
+            {notice && (
+              <div style={{
+                padding: '12px 14px',
+                borderRadius: '10px',
+                fontSize: '14px',
+                fontWeight: 600,
+                background: notice.type === 'success' ? '#ecfdf5' : '#fef2f2',
+                color: notice.type === 'success' ? '#059669' : '#dc2626',
+                border: `1px solid ${notice.type === 'success' ? '#a7f3d0' : '#fecaca'}`
+              }}>
+                {notice.text}
+              </div>
+            )}
+
+            <button
+              type="submit"
               disabled={blogLoading}
-              style={{ padding: '14px', borderRadius: '10px', backgroundColor: 'var(--brand-primary)', color: 'white', fontWeight: '700', border: 'none', cursor: 'pointer', transition: 'all 0.2s', marginTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              style={{ padding: '14px', borderRadius: '10px', backgroundColor: 'var(--brand-primary)', color: 'white', fontWeight: '700', border: 'none', cursor: 'pointer', transition: 'all 0.2s', marginTop: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
             >
               {blogLoading ? <Loader2 className="animate-spin" size={20} /> : <><Send size={18} /> PUBLISH ARTICLE</>}
             </button>

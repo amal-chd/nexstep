@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
-import { Mail, Lock, User, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Mail, Lock, AlertCircle, Loader2, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Logo from '@/components/Logo';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -37,18 +39,18 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div style={{ background: '#f0f4f8', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-      <motion.div 
+    <div style={{ background: 'radial-gradient(120% 90% at 50% -10%, #1B2C58 0%, var(--brand-navy) 60%)', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', gap: '22px' }}>
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        style={{ background: 'white', padding: '40px', borderRadius: '16px', boxShadow: '0 20px 60px rgba(0,0,0,0.1)', maxWidth: '400px', width: '100%' }}
+        style={{ background: 'white', padding: '40px', borderRadius: '20px', boxShadow: '0 30px 70px rgba(0,0,0,0.35)', maxWidth: '410px', width: '100%' }}
       >
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <div style={{ background: 'var(--brand-primary)', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px' }}>
-            <User size={30} color="white" />
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
+            <Logo variant="light" size={46} />
           </div>
-          <h1 style={{ fontSize: '24px', color: 'var(--brand-primary)' }}>NexStep Admin</h1>
-          <p style={{ color: 'var(--text-gray)', fontSize: '14px' }}>Please log in to manage inquiries.</p>
+          <h1 style={{ fontSize: '22px', color: 'var(--brand-primary)' }}>Admin Console</h1>
+          <p style={{ color: 'var(--text-gray)', fontSize: '14px', marginTop: '4px' }}>Sign in to manage inquiries &amp; content.</p>
         </div>
 
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -99,10 +101,14 @@ export default function AdminLoginPage() {
 
         <div style={{ marginTop: '25px', textAlign: 'center' }}>
           <p style={{ fontSize: '13px', color: '#94a3b8' }}>
-            Forgot password? Please contact global administrator.
+            Forgot password? Please contact the global administrator.
           </p>
         </div>
       </motion.div>
+
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.7)', fontSize: '14px', fontWeight: 500 }}>
+        <ArrowLeft size={16} /> Back to website
+      </Link>
     </div>
   );
 }

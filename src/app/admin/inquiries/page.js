@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { db } from '@/lib/firebase';
 import { collection, query, orderBy, onSnapshot, updateDoc, doc, deleteDoc } from 'firebase/firestore';
 import { useAuth } from '@/context/AuthContext';
-import { Search, Filter, Loader2, Calendar, Phone, Mail, CheckCircle, Trash2, ExternalLink } from 'lucide-react';
+import { Search, Loader2, Calendar, Phone, Mail, CheckCircle, Trash2, Download } from 'lucide-react';
 
 export default function InquiriesPage() {
   const { user, loading } = useAuth();
@@ -66,13 +66,26 @@ export default function InquiriesPage() {
   };
 
   const filteredInquiries = inquiries.filter(item => {
-    const matchesSearch = 
-      item.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) || 
-      item.phone?.includes(searchTerm) || 
+    const matchesSearch =
+      item.fullName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.phone?.includes(searchTerm) ||
       item.email?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = filterStatus === 'all' || item.status === filterStatus;
     return matchesSearch && matchesStatus;
   });
+
+  const counts = {
+    all: inquiries.length,
+    new: inquiries.filter(i => i.status === 'new').length,
+    contacted: inquiries.filter(i => i.status === 'contacted').length,
+    closed: inquiries.filter(i => i.status === 'closed').length,
+  };
+  const filters = [
+    { key: 'all', label: 'All Leads' },
+    { key: 'new', label: 'New' },
+    { key: 'contacted', label: 'Contacted' },
+    { key: 'closed', label: 'Closed' },
+  ];
 
   if (loading || !user || !user.isAdmin) {
     return (
@@ -84,40 +97,42 @@ export default function InquiriesPage() {
 
   return (
     <div style={{ animation: 'fadeIn 0.5s ease-out' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
         <div>
           <h1 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--brand-primary)' }}>Student Inquiries</h1>
           <p style={{ color: 'var(--text-gray)', marginTop: '4px' }}>Track and follow up with nursing candidates</p>
         </div>
-        <button 
+        <button
           onClick={handleExportCSV}
-          style={{ padding: '12px 24px', borderRadius: '8px', border: '1px solid var(--brand-secondary)', background: 'none', color: 'var(--brand-secondary)', fontWeight: '600', cursor: 'pointer' }}
+          disabled={inquiries.length === 0}
+          style={{ padding: '11px 22px', borderRadius: '10px', border: '1px solid var(--brand-primary)', background: 'var(--brand-primary)', color: '#fff', fontWeight: '600', cursor: inquiries.length === 0 ? 'not-allowed' : 'pointer', opacity: inquiries.length === 0 ? 0.5 : 1, display: 'inline-flex', alignItems: 'center', gap: '8px' }}
         >
-          EXPORT DATA (.CSV)
+          <Download size={16} /> Export CSV
         </button>
       </div>
 
-      <div style={{ display: 'flex', gap: '15px', marginBottom: '30px' }}>
-        <div style={{ flex: 1, background: 'white', padding: '0 15px', borderRadius: '10px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Search size={18} color="#94a3b8" />
-          <input 
-            type="text" 
-            placeholder="Search name, email, or phone..." 
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            style={{ flex: 1, border: 'none', padding: '12px 0', outline: 'none', fontSize: '15px' }}
-          />
-        </div>
-        <select 
-          value={filterStatus}
-          onChange={(e) => setFilterStatus(e.target.value)}
-          style={{ padding: '10px 15px', borderRadius: '10px', border: '1px solid #e2e8f0', outline: 'none', background: 'white' }}
-        >
-          <option value="all">All Leads</option>
-          <option value="new">Unseen Leads</option>
-          <option value="contacted">Followed Up</option>
-          <option value="closed">Closed / Resolved</option>
-        </select>
+      <div style={{ background: 'white', padding: '0 15px', borderRadius: '12px', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '18px' }}>
+        <Search size={18} color="#94a3b8" />
+        <input
+          type="text"
+          placeholder="Search name, email, or phone…"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          style={{ flex: 1, border: 'none', padding: '13px 0', outline: 'none', fontSize: '15px', background: 'none' }}
+        />
+      </div>
+
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '26px', flexWrap: 'wrap' }}>
+        {filters.map((f) => (
+          <button
+            key={f.key}
+            onClick={() => setFilterStatus(f.key)}
+            className={`admin-chip ${filterStatus === f.key ? 'active' : ''}`}
+          >
+            {f.label}
+            <span className="admin-chip-count">{counts[f.key]}</span>
+          </button>
+        ))}
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
@@ -126,11 +141,11 @@ export default function InquiriesPage() {
             background: 'white', 
             padding: '24px', 
             borderRadius: '16px', 
-            border: '1px solid #f1f5f9',
+            border: item.status === 'new' ? '1px solid rgba(198,161,91,0.45)' : '1px solid #EEF1F6',
             display: 'flex',
             flexDirection: 'column',
             gap: '20px',
-            boxShadow: item.status === 'new' ? '0 4px 12px rgba(0, 177, 176, 0.08)' : 'none',
+            boxShadow: item.status === 'new' ? '0 6px 18px rgba(198, 161, 91, 0.12)' : '0 4px 14px rgba(20,32,63,0.03)',
             position: 'relative'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
