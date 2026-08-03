@@ -1034,3 +1034,23 @@ body.nav-open .chatbot-container {
 @media (max-width: 560px) {
   .admin-stat-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   SMALL-SCREEN REFINEMENTS
+   ============================================================ */
+/* Never let media cause horizontal overflow */
+img { max-width: 100%; }
+
+@media (max-width: 600px) {
+  .section { padding: 52px 0; }
+  .hero { padding: 56px 0 68px; }
+  .footer-main { padding: 44px 0; }
+  .btn-primary { padding: 13px 24px; }
+}
+
+@media (max-width: 400px) {
+  h1 { font-size: 27px !important; }
+  h2 { font-size: 22px !important; }
+  .container { padding: 0 16px; }
+  .hero-title { font-size: 30px; }
+}

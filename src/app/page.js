@@ -303,9 +303,9 @@ export default function Home() {
                     <p style={{ color: 'var(--text-gray)', fontSize: '15px', marginBottom: '20px' }}>Book a free consultation with our team. We'll assess your eligibility and guide you through the best pathway — Nursing Ausbildung or Direct Recruitment.</p>
                   </div>
                   <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
-                      <input type="text" placeholder="Full Name *" value={contactForm.fullName} onChange={(e) => setContactForm({...contactForm, fullName: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px' }} />
-                      <input type="tel" placeholder="Phone *" value={contactForm.phone} onChange={(e) => setContactForm({...contactForm, phone: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px' }} />
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '15px' }}>
+                      <input type="text" placeholder="Full Name *" value={contactForm.fullName} onChange={(e) => setContactForm({...contactForm, fullName: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px', minWidth: 0 }} />
+                      <input type="tel" placeholder="Phone *" value={contactForm.phone} onChange={(e) => setContactForm({...contactForm, phone: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px', minWidth: 0 }} />
                     </div>
                     <input type="email" placeholder="Email Address" value={contactForm.email} onChange={(e) => setContactForm({...contactForm, email: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px' }} />
                     <textarea placeholder="Message (optional)" value={contactForm.message} onChange={(e) => setContactForm({...contactForm, message: e.target.value})} rows={2} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px' }}></textarea>
@@ -318,9 +318,9 @@ export default function Home() {
               )}
             </AnimatePresence>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '10px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '20px', marginTop: '10px' }}>
               <div style={{ display: 'flex', gap: '15px' }}>
-                <div style={{ background: 'var(--brand-secondary)', color: 'white', padding: '10px', borderRadius: '50%', height: '40px', width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Phone size={20} /></div>
+                <div style={{ background: 'var(--brand-secondary)', color: 'white', padding: '10px', borderRadius: '50%', height: '40px', width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Phone size={20} /></div>
                 <div><h4 style={{ fontSize: '14px' }}>Call Us</h4><p style={{ color: 'var(--text-gray)', fontSize: '14px' }}>+91 9847 300 744</p></div>
               </div>
               <div style={{ display: 'flex', gap: '15px' }}>

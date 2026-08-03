@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Chatbot from '@/components/Chatbot';
+import ScrollToTop from '@/components/ScrollToTop';
 import { AuthProvider } from '@/context/AuthContext';
 import "./globals.css";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <AuthProvider>
+          <ScrollToTop />
           <Navbar />
           {children}
           <Footer />
