@@ -94,8 +94,9 @@ export default function AdminLayout({ children }) {
         <div style={{ padding: '1.25rem 1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
           <button
             onClick={async () => {
+              localStorage.removeItem('admin_bypass');
               if (auth) await signOut(auth);
-              router.push('/admin/login');
+              window.location.href = '/admin/login';
             }}
             style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', width: '100%', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.25)', color: '#fca5a5', cursor: 'pointer', padding: '0.7rem 1rem', borderRadius: '10px', fontWeight: 600, fontSize: '0.9rem' }}
           >
