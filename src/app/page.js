@@ -1,10 +1,12 @@
 "use client";
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { Stethoscope, BookOpen, GraduationCap, Building, ChevronDown, CheckCircle, ArrowRight, Play, Phone, Mail, MapPin, Heart, Users, Award, Globe, Loader2, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db } from '@/lib/firebase';
+import { ceo } from '@/lib/leadership';
 import { collection, query, orderBy, limit, getDocs, addDoc, serverTimestamp } from 'firebase/firestore';
 
 export default function Home() {
@@ -195,13 +197,13 @@ export default function Home() {
 
             <p style={{ marginTop: '20px' }}>NexStep Europe specializes exclusively in nursing career pathways to Germany. We partner directly with German hospitals and Ausbildung training institutes to offer guaranteed placements. Our team handles everything — from German language coaching and credential recognition to visa filing and post-arrival support.</p>
 
-            <div className="ceo-box">
-              <img src="/images/about_ceo.png" alt="Founder" style={{ width: '50px', height: '50px', borderRadius: '50%', objectFit: 'cover' }} />
+            <Link href="/leadership" className="ceo-box">
+              <Image src={ceo.portrait} alt="" width={50} height={50} />
               <div>
-                <strong style={{ display: 'block', color: 'var(--text-dark)' }}>NexStep Europe</strong>
-                <span style={{ fontSize: '12px', color: 'var(--text-gray)' }}>Step Into Your Future</span>
+                <strong style={{ display: 'block', color: 'var(--text-dark)' }}>{ceo.name}</strong>
+                <span style={{ fontSize: '12px', color: 'var(--text-gray)' }}>{ceo.role}</span>
               </div>
-            </div>
+            </Link>
 
             <Link href="/about" className="btn-primary">LEARN MORE ↗</Link>
           </div>
@@ -300,7 +302,7 @@ export default function Home() {
                   <div>
                     <div className="label-red">GET IN TOUCH</div>
                     <h2 style={{ fontSize: '28px', marginBottom: '10px' }}>Start Your Nursing Career Today</h2>
-                    <p style={{ color: 'var(--text-gray)', fontSize: '15px', marginBottom: '20px' }}>Book a free consultation with our team. We'll assess your eligibility and guide you through the best pathway — Nursing Ausbildung or Direct Recruitment.</p>
+                    <p style={{ color: 'var(--text-gray)', fontSize: '15px', marginBottom: '20px' }}>Book a free consultation with our team. We&apos;ll assess your eligibility and guide you through the best pathway — Nursing Ausbildung or Direct Recruitment.</p>
                   </div>
                   <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '15px' }}>

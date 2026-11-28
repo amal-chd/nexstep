@@ -42,6 +42,7 @@ export default function Navbar() {
           <Link href="/courses" className="nav-item">NURSING AUSBILDUNG</Link>
           <Link href="/services" className="nav-item">NURSE RECRUITMENT</Link>
           <Link href="/destinations" className="nav-item">GERMANY <ChevronDown size={14} /></Link>
+          <Link href="/leadership" className="nav-item" aria-current={pathname === '/leadership' ? 'page' : undefined}>LEADERSHIP</Link>
           <Link href="/blog" className="nav-item">BLOG</Link>
         </div>
 
@@ -136,6 +137,7 @@ export default function Navbar() {
             <Link href="/courses" className="nav-item" style={{ fontSize: '20px', padding: '15px 0', borderBottom: '1px solid #f0f0f0' }} onClick={() => setIsMobileOpen(false)}>NURSING AUSBILDUNG</Link>
             <Link href="/services" className="nav-item" style={{ fontSize: '20px', padding: '15px 0', borderBottom: '1px solid #f0f0f0' }} onClick={() => setIsMobileOpen(false)}>NURSE RECRUITMENT</Link>
             <Link href="/destinations" className="nav-item" style={{ fontSize: '20px', padding: '15px 0', borderBottom: '1px solid #f0f0f0' }} onClick={() => setIsMobileOpen(false)}>GERMANY</Link>
+            <Link href="/leadership" className="nav-item" style={{ fontSize: '20px', padding: '15px 0', borderBottom: '1px solid #f0f0f0' }} aria-current={pathname === '/leadership' ? 'page' : undefined} onClick={() => setIsMobileOpen(false)}>LEADERSHIP</Link>
             <Link href="/blog" className="nav-item" style={{ fontSize: '20px', padding: '15px 0', borderBottom: '1px solid #f0f0f0' }} onClick={() => setIsMobileOpen(false)}>BLOG</Link>
           </div>
 

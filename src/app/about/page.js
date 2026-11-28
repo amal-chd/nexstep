@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { CheckCircle, Award, Users, Heart, Target, Globe } from 'lucide-react';
+import { CheckCircle, Award, Users, Heart, Target } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function AboutPage() {
@@ -70,6 +70,13 @@ export default function AboutPage() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section leadership-intro" aria-labelledby="leadership-heading">
+        <div className="container">
+          <h2 id="leadership-heading">Our Leadership</h2>
+          <Link href="/leadership" className="btn-primary">MEET THE TEAM ↗</Link>
         </div>
       </section>
 

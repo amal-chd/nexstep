@@ -236,7 +236,8 @@ a {
   color: var(--brand-primary);
 }
 
-.nav-item:hover::after {
+.nav-item:hover::after,
+.nav-item[aria-current="page"]::after {
   width: 100%;
 }
 
@@ -254,7 +255,7 @@ a {
   cursor: pointer;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1120px) {
   .nav-menu, .nav-actions {
     display: none !important;
   }
@@ -578,6 +579,13 @@ body.nav-open .chatbot-container {
   margin: 30px 0;
 }
 
+.ceo-box img {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
 .about-image {
   flex: 1;
   display: flex;
@@ -592,6 +600,72 @@ body.nav-open .chatbot-container {
 @media (max-width: 992px) {
   .about-container {
     flex-direction: column;
+  }
+}
+
+.leadership-hero,
+.leadership-intro {
+  text-align: center;
+}
+
+.leadership-hero {
+  padding: 68px 0;
+  background: var(--brand-primary);
+}
+
+.leadership-hero h1 {
+  color: var(--text-light);
+  font-size: clamp(36px, 6vw, 52px);
+}
+
+.leadership-intro h2 {
+  margin-bottom: 20px;
+  font-size: clamp(30px, 4vw, 36px);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.leadership-card {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.leadership-portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-secondary);
+}
+
+.leadership-portrait img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.leadership-details {
+  padding: 22px;
+}
+
+.leadership-details h2 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.leadership-credential {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+@media (max-width: 740px) {
+  .leadership-grid {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
   }
 }
 

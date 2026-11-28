@@ -84,6 +84,7 @@ export default function Footer() {
             <h4>Quick Links</h4>
             <ul className="footer-links">
               <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/leadership">Leadership</Link></li>
               <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/faq">FAQ</Link></li>
               <li><Link href="/testimonials">Testimonials</Link></li>
