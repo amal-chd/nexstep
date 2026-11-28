@@ -28,14 +28,14 @@ export default function ServicesPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="label-red">OUR SERVICES</div>
             <h1 style={{ marginBottom: '15px' }}>Nurse Recruitment</h1>
-            <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '650px', margin: '0 auto' }}>Direct placement of qualified nurses into permanent positions at top German hospitals. Salary range: EUR 2,800 – EUR 4,200/month.</p>
+            <p>Direct placement of qualified nurses into permanent positions at top German hospitals. Salary range: EUR 2,800 – EUR 4,200/month.</p>
           </motion.div>
         </div>
       </section>
 
       {/* Who Is This For */}
       <section className="section">
-        <div className="container grid-2">
+        <div className="container grid-2 page-story">
           <div>
             <div className="label-red">WHO IS THIS FOR?</div>
             <h2 style={{ fontSize: '36px', marginBottom: '20px' }}>For Qualified & Experienced Nurses</h2>
@@ -54,23 +54,23 @@ export default function ServicesPage() {
             </Link>
           </div>
           <div>
-            <img src="/images/redesign/consultation.webp" alt="Nurse recruitment consultation" style={{ width: '100%', borderRadius: 'var(--radius)' }} />
+            <img src="/images/redesign/consultation.webp" alt="Nurse recruitment consultation" className="page-story-image" />
           </div>
         </div>
       </section>
 
       {/* Benefits */}
-      <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="section page-section-tint">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>WHY CHOOSE US</div>
-            <h2 style={{ fontSize: '36px' }}>Benefits of Nurse Recruitment with NexStep</h2>
+          <div className="page-heading">
+            <div className="label-red">WHY CHOOSE US</div>
+            <h2>Benefits of Nurse Recruitment with NexStep</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '30px' }}>
+          <div className="page-grid">
             {benefits.map((b, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                style={{ background: 'white', padding: '35px 25px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)' }}>
-                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                className="page-card">
+                <div className="page-icon">
                   {b.icon}
                 </div>
                 <h3 style={{ fontSize: '20px', marginBottom: '10px' }}>{b.title}</h3>
@@ -84,15 +84,15 @@ export default function ServicesPage() {
       {/* Process */}
       <section className="section">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>THE PROCESS</div>
-            <h2 style={{ fontSize: '36px' }}>Your Journey From India to Germany</h2>
+          <div className="page-heading">
+            <div className="label-red">THE PROCESS</div>
+            <h2>Your Journey From India to Germany</h2>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', maxWidth: '700px', margin: '0 auto' }}>
             {process.map((p, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                style={{ display: 'flex', gap: '25px', alignItems: 'flex-start' }}>
-                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'var(--brand-primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '800', fontSize: '18px', flexShrink: 0 }}>
+                className="page-card page-card-row">
+                <div className="page-icon">
                   {p.step}
                 </div>
                 <div>
@@ -113,7 +113,7 @@ export default function ServicesPage() {
         <div className="container">
           <h2 style={{ fontSize: '36px', marginBottom: '15px' }}>Earn EUR 2,800 – EUR 4,200/month as a nurse in Germany</h2>
           <p style={{ opacity: 0.85, marginBottom: '30px', fontSize: '16px' }}>Plus night/weekend bonuses, annual increments, 25–30 days paid leave, and comprehensive social security.</p>
-          <Link href="/contact" className="btn-primary" style={{ background: 'var(--brand-secondary)', color: 'white' }}>BOOK FREE CONSULTATION ↗</Link>
+          <Link href="/contact" className="btn-primary">BOOK FREE CONSULTATION ↗</Link>
         </div>
       </section>
     </main>

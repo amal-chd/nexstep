@@ -39,12 +39,12 @@ export default function FAQPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="label-red">HELP CENTER</div>
             <h1 style={{ marginBottom: '15px' }}>Frequently Asked Questions</h1>
-            <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto' }}>Everything you need to know about nursing careers and Ausbildung in Germany.</p>
+            <p>Everything you need to know about nursing careers and Ausbildung in Germany.</p>
           </motion.div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section page-section-tint">
         <div className="container" style={{ maxWidth: '800px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
             {faqs.map((faq, i) => (
@@ -54,7 +54,7 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <section style={{ background: 'var(--bg-secondary)', padding: '60px 0', textAlign: 'center' }}>
+      <section className="page-cta">
         <div className="container">
           <HelpCircle size={48} color="var(--brand-primary)" style={{ marginBottom: '20px' }} />
           <h2 style={{ fontSize: '30px', marginBottom: '15px' }}>Still Have Questions?</h2>
@@ -70,12 +70,14 @@ function FAQItem({ faq, index }) {
   const [isOpen, setIsOpen] = useState(index === 0);
 
   return (
-    <div style={{ background: 'white', borderRadius: '12px', border: '1px solid var(--border-color)', overflow: 'hidden', boxShadow: '0 2px 10px rgba(0,0,0,0.02)' }}>
+    <div className="faq-panel">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        style={{ width: '100%', padding: '20px 25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+        className="faq-panel-toggle"
+        type="button"
+        aria-expanded={isOpen}
       >
-        <span style={{ fontSize: '18px', fontWeight: '700', color: 'var(--brand-primary)', paddingRight: '20px' }}>{faq.q}</span>
+        <span className="faq-panel-question">{faq.q}</span>
         <ChevronDown size={20} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', transition: 'transform 0.3s', flexShrink: 0 }} />
       </button>
       <AnimatePresence>
@@ -86,7 +88,7 @@ function FAQItem({ faq, index }) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <div style={{ padding: '0 25px 25px', color: 'var(--text-gray)', lineHeight: '1.7', fontSize: '16px' }}>
+            <div className="faq-panel-answer">
               {faq.a}
             </div>
           </motion.div>

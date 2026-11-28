@@ -310,11 +310,11 @@ export default function Home() {
                   </div>
                   <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '15px' }}>
-                      <input type="text" placeholder="Full Name *" value={contactForm.fullName} onChange={(e) => setContactForm({...contactForm, fullName: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px', minWidth: 0 }} />
-                      <input type="tel" placeholder="Phone *" value={contactForm.phone} onChange={(e) => setContactForm({...contactForm, phone: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px', minWidth: 0 }} />
+                      <input type="text" placeholder="Full Name *" value={contactForm.fullName} onChange={(e) => setContactForm({...contactForm, fullName: e.target.value})} className="form-field" />
+                      <input type="tel" placeholder="Phone *" value={contactForm.phone} onChange={(e) => setContactForm({...contactForm, phone: e.target.value})} className="form-field" />
                     </div>
-                    <input type="email" placeholder="Email Address" value={contactForm.email} onChange={(e) => setContactForm({...contactForm, email: e.target.value})} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px' }} />
-                    <textarea placeholder="Message (optional)" value={contactForm.message} onChange={(e) => setContactForm({...contactForm, message: e.target.value})} rows={2} style={{ padding: '12px', border: '1px solid #ddd', borderRadius: '4px' }}></textarea>
+                    <input type="email" placeholder="Email Address" value={contactForm.email} onChange={(e) => setContactForm({...contactForm, email: e.target.value})} className="form-field" />
+                    <textarea placeholder="Message (optional)" value={contactForm.message} onChange={(e) => setContactForm({...contactForm, message: e.target.value})} rows={2} className="form-field"></textarea>
                     {contactStatus.error && <p style={{ color: '#ef4444', fontSize: '12px' }}>{contactStatus.error}</p>}
                     <button type="submit" disabled={contactStatus.loading} className="btn-primary" style={{ alignSelf: 'flex-start', display: 'flex', gap: '8px', alignItems: 'center' }}>
                       {contactStatus.loading ? <Loader2 className="animate-spin" size={18} /> : 'BOOK FREE CONSULTATION ↗'}
@@ -346,10 +346,10 @@ export default function Home() {
 
           <div className="home-blog-grid">
             {blogs.map((b) => (
-              <article key={b.id} className="home-blog-card">
+              <article key={b.id} className="article-card">
                 <div style={{ position: 'relative' }}>
-                  <img src={b.img} alt={b.title} style={{ width: '100%', height: '220px', objectFit: 'cover' }} />
-                  <div style={{ position: 'absolute', bottom: '15px', left: '15px', background: 'var(--brand-primary)', color: 'white', padding: '5px 10px', fontSize: '12px', fontWeight: 'bold', borderRadius: '2px' }}>
+                  <img src={b.img} alt={b.title} className="article-image" />
+                  <div className="page-pill article-date">
                     {b.date}
                   </div>
                 </div>

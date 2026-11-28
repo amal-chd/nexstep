@@ -31,23 +31,23 @@ export default function DestinationsPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="label-red">DESTINATION</div>
             <h1 style={{ marginBottom: '15px' }}>Nursing Careers in Germany</h1>
-            <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '650px', margin: '0 auto' }}>Discover why Germany is the #1 destination for international nurses — with 36,000+ open positions, competitive salaries, and a clear path to permanent residency.</p>
+            <p>Discover why Germany is the #1 destination for international nurses — with 36,000+ open positions, competitive salaries, and a clear path to permanent residency.</p>
           </motion.div>
         </div>
       </section>
 
       {/* Key Stats */}
-      <section style={{ background: 'var(--bg-dark)', padding: '40px 0', color: 'white' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '30px', textAlign: 'center' }}>
+      <section className="destination-stats">
+        <div className="container page-grid">
           {[
             { stat: '36,000+', label: 'Open Nursing Jobs/Year' },
             { stat: 'EUR 3,500+', label: 'Avg. Monthly Salary' },
             { stat: '30 Days', label: 'Annual Paid Leave' },
             { stat: '98%', label: 'Visa Approval Rate' }
           ].map((item, i) => (
-            <div key={i}>
-              <h3 style={{ fontSize: '28px', color: 'var(--brand-secondary)', marginBottom: '5px' }}>{item.stat}</h3>
-              <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{item.label}</p>
+            <div key={i} className="page-card destination-stat">
+              <h3>{item.stat}</h3>
+              <p>{item.label}</p>
             </div>
           ))}
         </div>
@@ -56,15 +56,15 @@ export default function DestinationsPage() {
       {/* Why Germany */}
       <section className="section">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>WHY GERMANY?</div>
-            <h2 style={{ fontSize: '36px' }}>Why Nurses Choose Germany</h2>
+          <div className="page-heading">
+            <div className="label-red">WHY GERMANY?</div>
+            <h2>Why Nurses Choose Germany</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
+          <div className="page-grid">
             {whyGermany.map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                style={{ display: 'flex', gap: '18px', alignItems: 'flex-start' }}>
-                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                className="page-card page-card-row">
+                <div className="page-icon">
                   {item.icon}
                 </div>
                 <div>
@@ -78,21 +78,21 @@ export default function DestinationsPage() {
       </section>
 
       {/* Top Cities */}
-      <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="section page-section-tint">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>TOP CITIES</div>
-            <h2 style={{ fontSize: '36px' }}>Where Nurses Work in Germany</h2>
+          <div className="page-heading">
+            <div className="label-red">TOP CITIES</div>
+            <h2>Where Nurses Work in Germany</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px' }}>
+          <div className="page-grid">
             {cities.map((city, i) => (
               <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
-                style={{ background: 'white', padding: '30px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--brand-secondary)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                className="page-card">
+                <div className="page-card-title-row">
                   <h3 style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <MapPin size={18} color="var(--brand-secondary)" /> {city.name}
                   </h3>
-                  <span style={{ background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', padding: '4px 10px', borderRadius: '15px', fontSize: '12px', fontWeight: '600' }}>
+                  <span className="page-pill">
                     {city.openings} jobs
                   </span>
                 </div>
@@ -106,12 +106,12 @@ export default function DestinationsPage() {
       {/* Two Pathways */}
       <section className="section">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>YOUR OPTIONS</div>
-            <h2 style={{ fontSize: '36px' }}>Two Pathways to Germany</h2>
+          <div className="page-heading">
+            <div className="label-red">YOUR OPTIONS</div>
+            <h2>Two Pathways to Germany</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px', maxWidth: '900px', margin: '0 auto' }}>
-            <div style={{ background: 'white', padding: '35px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', borderTop: '4px solid var(--brand-primary)' }}>
+          <div className="page-grid page-grid-narrow">
+            <div className="page-card">
               <h3 style={{ fontSize: '22px', color: 'var(--brand-primary)', marginBottom: '15px' }}>Nursing Ausbildung</h3>
               <p style={{ fontSize: '14px', color: 'var(--text-gray)', marginBottom: '20px' }}>3-year training program for fresh graduates (10+2).</p>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '25px' }}>
@@ -123,7 +123,7 @@ export default function DestinationsPage() {
               </ul>
               <Link href="/courses" className="btn-primary" style={{ display: 'inline-flex' }}>LEARN MORE ↗</Link>
             </div>
-            <div style={{ background: 'white', padding: '35px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', borderTop: '4px solid var(--brand-secondary)' }}>
+            <div className="page-card">
               <h3 style={{ fontSize: '22px', color: 'var(--brand-secondary)', marginBottom: '15px' }}>Nurse Recruitment</h3>
               <p style={{ fontSize: '14px', color: 'var(--text-gray)', marginBottom: '20px' }}>Direct placement for qualified nurses (GNM/BSc/MSc).</p>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '25px' }}>
@@ -133,7 +133,7 @@ export default function DestinationsPage() {
                   </li>
                 ))}
               </ul>
-              <Link href="/services" className="btn-primary" style={{ display: 'inline-flex', background: 'var(--brand-secondary)' }}>LEARN MORE ↗</Link>
+              <Link href="/services" className="btn-primary">LEARN MORE ↗</Link>
             </div>
           </div>
         </div>

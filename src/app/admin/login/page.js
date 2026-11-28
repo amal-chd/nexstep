@@ -45,11 +45,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div style={{ background: 'radial-gradient(120% 90% at 50% -10%, #1B2C58 0%, var(--brand-navy) 60%)', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', gap: '22px' }}>
+    <div className="page-hero admin-sign-in">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        style={{ background: 'white', padding: '40px', borderRadius: '20px', boxShadow: '0 30px 70px rgba(0,0,0,0.35)', maxWidth: '410px', width: '100%' }}
+        className="page-card admin-sign-in-card"
       >
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '18px' }}>
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              style={{ width: '100%', padding: '14px 15px 14px 45px', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '15px', outline: 'none', background: '#f8f9fa' }}
+              className="form-field"
             />
           </div>
 
@@ -84,7 +84,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              style={{ width: '100%', padding: '14px 15px 14px 45px', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '15px', outline: 'none', background: '#f8f9fa' }}
+              className="form-field"
             />
           </div>
 
@@ -106,13 +106,13 @@ export default function AdminLoginPage() {
         </form>
 
         <div style={{ marginTop: '25px', textAlign: 'center' }}>
-          <p style={{ fontSize: '13px', color: '#94a3b8' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-gray)' }}>
             Forgot password? Please contact the global administrator.
           </p>
         </div>
       </motion.div>
 
-      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'rgba(255,255,255,0.7)', fontSize: '14px', fontWeight: 500 }}>
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--brand-primary)', fontSize: '14px', fontWeight: 600 }}>
         <ArrowLeft size={16} /> Back to website
       </Link>
     </div>

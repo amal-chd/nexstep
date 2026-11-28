@@ -26,7 +26,8 @@
 
 .draft {
   padding: 16px 20px;
-  border-inline-start: 4px solid var(--brand-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
   background: var(--bg-secondary);
   color: var(--text-dark);
 }

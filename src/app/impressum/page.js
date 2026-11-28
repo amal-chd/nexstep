@@ -35,7 +35,7 @@ export default function ImpressumPage() {
         )}
 
         {provider && (
-          <section>
+          <section className="page-card">
             <h2>Anbieterkennzeichnung gemäß § 5 DDG</h2>
             <address className={styles.lines}>
               <strong>{provider.legalName}</strong>
@@ -47,7 +47,7 @@ export default function ImpressumPage() {
           </section>
         )}
 
-        <section>
+        <section className="page-card">
           <h2>Kontakt</h2>
           <p>NexStep Europe</p>
           <address>

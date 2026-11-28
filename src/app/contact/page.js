@@ -75,10 +75,10 @@ export default function ContactPage() {
 
       {/* Contact Section */}
       <section className="section">
-        <div className="container grid-2" style={{ gap: '60px' }}>
+        <div className="container grid-2 contact-layout">
 
           {/* Contact Form */}
-          <div className="mobile-card" style={{ background: 'white', padding: '40px', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-md)', order: 1 }}>
+          <div className="page-card consultation-card">
             <h2 className="responsive-subtitle" style={{ marginBottom: '25px' }}>Send Us a Message</h2>
             
             <AnimatePresence mode="wait">
@@ -110,17 +110,17 @@ export default function ContactPage() {
                   onSubmit={handleSubmit} 
                   style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}
                 >
-                  <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Full Name *" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)' }} />
-                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone / WhatsApp *" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)' }} />
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)' }} />
+                  <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Full Name *" className="form-field" />
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone / WhatsApp *" className="form-field" />
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" className="form-field" />
                   
-                  <select name="service" value={formData.service} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)', color: 'var(--text-dark)' }}>
+                  <select name="service" value={formData.service} onChange={handleChange} className="form-field">
                     <option value="">Select Service *</option>
                     <option value="ausbildung">Nursing Ausbildung</option>
                     <option value="recruitment">Nurse Recruitment</option>
                   </select>
 
-                  <select name="qualification" value={formData.qualification} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)', color: 'var(--text-dark)' }}>
+                  <select name="qualification" value={formData.qualification} onChange={handleChange} className="form-field">
                     <option value="">Qualification *</option>
                     <option value="plus2">10+2 (Plus Two)</option>
                     <option value="gnm">GNM Nursing</option>
@@ -129,7 +129,7 @@ export default function ContactPage() {
                     <option value="other">Other</option>
                   </select>
 
-                  <select name="languageLevel" value={formData.languageLevel} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)', color: 'var(--text-dark)' }}>
+                  <select name="languageLevel" value={formData.languageLevel} onChange={handleChange} className="form-field">
                     <option value="">German Language Level</option>
                     <option value="none">No German</option>
                     <option value="a1">A1</option>
@@ -138,7 +138,7 @@ export default function ContactPage() {
                     <option value="b2">B2 or higher</option>
                   </select>
 
-                  <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Your Message (optional)" rows={4} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', resize: 'vertical', background: 'var(--bg-secondary)' }}></textarea>
+                  <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Your Message (optional)" rows={4} className="form-field"></textarea>
                   
                   {status.error && (
                     <p style={{ color: '#ef4444', fontSize: '14px', textAlign: 'center' }}>{status.error}</p>
@@ -158,15 +158,15 @@ export default function ContactPage() {
           </div>
 
           {/* Contact Info */}
-          <div style={{ order: 2 }}>
+          <div className="contact-details">
             <h2 className="responsive-subtitle" style={{ marginBottom: '15px' }}>Let&apos;s Talk About Your Future</h2>
             <p style={{ color: 'var(--text-gray)', marginBottom: '40px', lineHeight: '1.8' }}>
               Whether you are a fresh 10+2 graduate looking at Nursing Ausbildung or an experienced nurse seeking direct recruitment to Germany — we have the perfect pathway for you. Reach out and we will assess your eligibility for free.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'var(--brand-secondary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div className="contact-methods">
+              <div className="page-card page-card-row">
+                <div className="page-icon">
                   <Phone size={22} />
                 </div>
                 <div>
@@ -175,8 +175,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'var(--brand-secondary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div className="page-card page-card-row">
+                <div className="page-icon">
                   <Mail size={22} />
                 </div>
                 <div>
@@ -185,8 +185,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'var(--brand-secondary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div className="page-card page-card-row">
+                <div className="page-icon">
                   <MapPin size={22} />
                 </div>
                 <div>
@@ -195,8 +195,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
-                <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'var(--brand-secondary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div className="page-card page-card-row">
+                <div className="page-icon">
                   <Clock size={22} />
                 </div>
                 <div>

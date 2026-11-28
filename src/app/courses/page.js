@@ -28,14 +28,14 @@ export default function CoursesPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="label-red">NURSING AUSBILDUNG</div>
             <h1 style={{ marginBottom: '15px' }}>3-Year Nursing Training in Germany</h1>
-            <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '650px', margin: '0 auto' }}>Tuition-free vocational training with a monthly stipend. Graduate with an EU-recognized nursing qualification.</p>
+            <p>Tuition-free vocational training with a monthly stipend. Graduate with an EU-recognized nursing qualification.</p>
           </motion.div>
         </div>
       </section>
 
       {/* What Is It */}
       <section className="section">
-        <div className="container grid-2">
+        <div className="container grid-2 page-story">
           <div>
             <div className="label-red">WHAT IS AUSBILDUNG?</div>
             <h2 style={{ fontSize: '36px', marginBottom: '20px' }}>Earn While You Learn in Germany</h2>
@@ -52,7 +52,7 @@ export default function CoursesPage() {
                 { label: 'Stipend', value: 'EUR 1,000–1,400/mo' },
                 { label: 'Recognition', value: 'EU-Wide' }
               ].map((item, i) => (
-                <div key={i} style={{ background: 'var(--bg-secondary)', padding: '18px', borderRadius: '6px' }}>
+                <div key={i} className="page-stat">
                   <span style={{ fontSize: '12px', color: 'var(--text-gray)', textTransform: 'uppercase', letterSpacing: '1px' }}>{item.label}</span>
                   <p style={{ fontSize: '18px', fontWeight: '700', color: 'var(--brand-primary)', marginTop: '5px' }}>{item.value}</p>
                 </div>
@@ -60,25 +60,25 @@ export default function CoursesPage() {
             </div>
           </div>
           <div>
-            <img src="/images/redesign/trainee.webp" alt="Nursing Ausbildung in Germany" style={{ width: '100%', borderRadius: 'var(--radius)' }} />
+            <img src="/images/redesign/trainee.webp" alt="Nursing Ausbildung in Germany" className="page-story-image" />
           </div>
         </div>
       </section>
 
       {/* Curriculum */}
-      <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="section page-section-tint">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>CURRICULUM OVERVIEW</div>
-            <h2 style={{ fontSize: '36px' }}>What You Will Learn Each Year</h2>
+          <div className="page-heading">
+            <div className="label-red">CURRICULUM OVERVIEW</div>
+            <h2>What You Will Learn Each Year</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
+          <div className="page-grid">
             {curriculum.map((year, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }}
-                style={{ background: 'white', padding: '35px 25px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', borderTop: '4px solid var(--brand-secondary)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                className="page-card">
+                <div className="page-card-title-row">
                   <h3 style={{ fontSize: '22px', color: 'var(--brand-primary)' }}>{year.year}</h3>
-                  <span style={{ background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', padding: '5px 12px', borderRadius: '20px', fontSize: '13px', fontWeight: '600' }}>{year.stipend}</span>
+                  <span className="page-pill">{year.stipend}</span>
                 </div>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {year.topics.map((topic, j) => (
@@ -96,15 +96,15 @@ export default function CoursesPage() {
       {/* Requirements */}
       <section className="section">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>ELIGIBILITY</div>
-            <h2 style={{ fontSize: '36px' }}>Requirements for Nursing Ausbildung</h2>
+          <div className="page-heading">
+            <div className="label-red">ELIGIBILITY</div>
+            <h2>Requirements for Nursing Ausbildung</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '25px', maxWidth: '900px', margin: '0 auto' }}>
+          <div className="page-grid page-grid-narrow">
             {requirements.map((req, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                style={{ display: 'flex', gap: '15px', alignItems: 'flex-start' }}>
-                <div style={{ width: '35px', height: '35px', borderRadius: '50%', background: 'var(--brand-primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', fontWeight: '700', flexShrink: 0 }}>
+                className="page-card page-card-row">
+                <div className="page-icon">
                   {i + 1}
                 </div>
                 <div>
@@ -124,7 +124,7 @@ export default function CoursesPage() {
           <p style={{ opacity: 0.85, marginBottom: '30px', fontSize: '16px' }}>Book a free eligibility assessment. We will evaluate your profile and guide you to the right pathway.</p>
           <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/contact" className="btn-primary">BOOK FREE CONSULTATION ↗</Link>
-            <a href="tel:+919847300744" className="btn-primary" style={{ background: 'transparent', border: '2px solid white' }}>CALL +91 9847 300 744</a>
+            <a href="tel:+919847300744" className="btn-primary btn-outline">CALL +91 9847 300 744</a>
           </div>
         </div>
       </section>

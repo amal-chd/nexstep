@@ -52,18 +52,18 @@ export default function TestimonialsPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="label-red">SUCCESS STORIES</div>
             <h1 style={{ marginBottom: '15px' }}>Testimonials</h1>
-            <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto' }}>Hear from nurses who have successfully built their careers in Germany with NexStep Europe.</p>
+            <p>Hear from nurses who have successfully built their careers in Germany with NexStep Europe.</p>
           </motion.div>
         </div>
       </section>
 
       {/* Testimonials Grid */}
-      <section className="section">
+      <section className="section page-section-tint">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
+          <div className="page-grid">
             {testimonials.map((t, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                style={{ background: 'white', padding: '35px 30px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', position: 'relative', borderTop: '4px solid var(--brand-secondary)' }}>
+                className="page-card">
                 <div style={{ display: 'flex', gap: '3px', marginBottom: '15px' }}>
                   {[...Array(t.rating)].map((_, j) => (
                     <Star key={j} size={16} fill="var(--brand-secondary)" color="var(--brand-secondary)" />
@@ -73,7 +73,7 @@ export default function TestimonialsPage() {
                   &ldquo;{t.text}&rdquo;
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '45px', height: '45px', borderRadius: '50%', background: 'var(--brand-primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '700', fontSize: '18px' }}>
+                  <div className="page-icon testimonial-avatar">
                     {t.name.charAt(0)}
                   </div>
                   <div>
@@ -88,7 +88,7 @@ export default function TestimonialsPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: 'var(--bg-secondary)', padding: '60px 0', textAlign: 'center' }}>
+      <section className="page-cta">
         <div className="container">
           <h2 style={{ fontSize: '32px', marginBottom: '15px' }}>Your Success Story Starts Here</h2>
           <p style={{ color: 'var(--text-gray)', marginBottom: '30px' }}>Join 500+ nurses who have already stepped into their future with NexStep Europe.</p>

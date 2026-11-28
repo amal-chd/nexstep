@@ -20,14 +20,14 @@ export default function AboutPage() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <div className="label-red">ABOUT US</div>
             <h1 style={{ marginBottom: '15px' }}>About NexStep Europe</h1>
-            <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto' }}>Step Into Your Future — Your trusted partner for nursing careers in Germany.</p>
+            <p>Step Into Your Future — Your trusted partner for nursing careers in Germany.</p>
           </motion.div>
         </div>
       </section>
 
       {/* Mission */}
       <section className="section">
-        <div className="container grid-2">
+        <div className="container grid-2 page-story">
           <div>
             <div className="label-red">OUR MISSION</div>
             <h2 style={{ fontSize: '36px', marginBottom: '20px' }}>Bridging Indian Nursing Talent with German Healthcare Needs</h2>
@@ -46,23 +46,23 @@ export default function AboutPage() {
             </ul>
           </div>
           <div>
-            <img src="/images/redesign/consultation.webp" alt="About NexStep Europe" style={{ width: '100%', borderRadius: 'var(--radius)' }} />
+            <img src="/images/redesign/consultation.webp" alt="About NexStep Europe" className="page-story-image" />
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+      <section className="section page-section-tint">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="label-red" style={{ justifyContent: 'center' }}>WHY NEXSTEP EUROPE</div>
-            <h2 style={{ fontSize: '36px' }}>What Sets Us Apart</h2>
+          <div className="page-heading">
+            <div className="label-red">WHY NEXSTEP EUROPE</div>
+            <h2>What Sets Us Apart</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '30px' }}>
+          <div className="page-grid">
             {values.map((v, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                style={{ background: 'white', padding: '35px 25px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', textAlign: 'center' }}>
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+                className="page-card">
+                <div className="page-icon">
                   {v.icon}
                 </div>
                 <h3 style={{ fontSize: '20px', marginBottom: '10px' }}>{v.title}</h3>
@@ -75,7 +75,7 @@ export default function AboutPage() {
 
       <section className="section leadership-intro" aria-labelledby="leadership-heading">
         <div className="container">
-          <h2 id="leadership-heading">Our Leadership</h2>
+          <h2 id="leadership-heading" className="page-display-title">Our Leadership</h2>
           <Link href="/leadership" className="btn-primary">MEET THE TEAM ↗</Link>
         </div>
       </section>

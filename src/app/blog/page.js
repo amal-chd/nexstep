@@ -74,14 +74,14 @@ export default function BlogPage() {
             <h1 style={{ marginBottom: '15px' }}>Blog & Resources</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto', marginBottom: '30px' }}>Expert guides, real stories, and essential information for your nursing career in Germany.</p>
             
-            <div style={{ maxWidth: '500px', margin: '0 auto', background: 'white', borderRadius: '30px', display: 'flex', alignItems: 'center', padding: '0 20px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
+            <div className="blog-search">
               <Search size={20} color="var(--text-muted)" />
               <input 
                 type="text" 
                 placeholder="Search articles..." 
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ flex: 1, border: 'none', padding: '15px 10px', outline: 'none', background: 'none', color: 'var(--text-dark)', fontSize: '16px' }}
+                aria-label="Search articles"
               />
             </div>
           </motion.div>
@@ -97,16 +97,16 @@ export default function BlogPage() {
               <p style={{ marginTop: '20px', color: 'var(--text-gray)' }}>Loading newest insights...</p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
+            <div className="page-grid">
               {filteredArticles.map((a, i) => (
                 <motion.div key={a.id || i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                  style={{ background: 'white', borderRadius: 'var(--radius)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)', transition: 'transform 0.3s', cursor: 'pointer' }}>
+                  className="article-card">
                   <div style={{ position: 'relative' }}>
-                    <img src={a.img || a.image} alt={a.title} style={{ width: '100%', height: '220px', objectFit: 'cover' }} />
-                    <div style={{ position: 'absolute', top: '15px', left: '15px', background: 'var(--brand-secondary)', color: 'white', padding: '4px 12px', fontSize: '12px', fontWeight: '600', borderRadius: '3px' }}>
+                    <img src={a.img || a.image} alt={a.title} className="article-image" />
+                    <div className="page-pill article-tag">
                       {a.tag}
                     </div>
-                    <div style={{ position: 'absolute', bottom: '15px', left: '15px', background: 'var(--brand-primary)', color: 'white', padding: '5px 10px', fontSize: '12px', fontWeight: 'bold', borderRadius: '2px' }}>
+                    <div className="page-pill article-date">
                       {a.date}
                     </div>
                   </div>
@@ -129,7 +129,7 @@ export default function BlogPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: 'var(--bg-secondary)', padding: '60px 0', textAlign: 'center' }}>
+      <section className="page-cta">
         <div className="container">
           <h2 style={{ fontSize: '32px', marginBottom: '15px' }}>Ready to Start Your Journey?</h2>
           <p style={{ color: 'var(--text-gray)', marginBottom: '30px' }}>Book a free consultation and get personalized guidance for your nursing career in Germany.</p>
