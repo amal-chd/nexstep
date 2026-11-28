@@ -1,0 +1,43 @@
+.hero {
+  padding: 68px 0;
+  background: var(--brand-primary);
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--text-light);
+  font-size: clamp(36px, 6vw, 52px);
+}
+
+.content {
+  display: grid;
+  gap: 32px;
+  max-width: 760px;
+  overflow-wrap: anywhere;
+}
+
+.content h2 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.content address {
+  font-style: normal;
+}
+
+.content a {
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lines {
+  white-space: pre-line;
+}
+
+.draft {
+  padding: 16px 20px;
+  border-inline-start: 4px solid var(--brand-secondary);
+  background: var(--bg-secondary);
+  color: var(--text-dark);
+}

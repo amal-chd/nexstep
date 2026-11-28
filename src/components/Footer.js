@@ -89,6 +89,7 @@ export default function Footer() {
               <li><Link href="/faq">FAQ</Link></li>
               <li><Link href="/testimonials">Testimonials</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
+              <li><Link href="/impressum" lang="de" aria-current={pathname === '/impressum' ? 'page' : undefined}>Impressum</Link></li>
             </ul>
           </div>
 
