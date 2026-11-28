@@ -5,6 +5,7 @@ export const ceo = {
 };
 
 export const leadership = [
+  ceo,
   {
     name: 'Max Maul',
     role: 'Director of Talent Acquisition Europe',
@@ -16,5 +17,4 @@ export const leadership = [
     credential: 'Attorney at Law, Germany',
     portrait: '/images/leadership/markus-maul.jpg',
   },
-  ceo,
 ];
