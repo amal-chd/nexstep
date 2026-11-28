@@ -541,22 +541,6 @@ textarea.form-field {
   mask-image: linear-gradient(transparent, #000 10%);
 }
 
-.hero-placement {
-  position: absolute;
-  right: clamp(20px, 5vw, 90px);
-  bottom: clamp(22px, 4vw, 64px);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px 10px 10px;
-  border: 1px solid #ffffffbb;
-  border-radius: 18px;
-  background: #fffffff3;
-  box-shadow: var(--shadow-md);
-  text-align: left;
-}
-
 .home-page .about {
   padding: clamp(64px, 8vw, 116px) 0;
 }
@@ -989,11 +973,6 @@ textarea.form-field {
   .home-page .hero-image {
     aspect-ratio: 1.9;
     min-height: 188px;
-  }
-
-  .hero-placement {
-    right: 13px;
-    bottom: 13px;
   }
 
   .home-contact-grid,
