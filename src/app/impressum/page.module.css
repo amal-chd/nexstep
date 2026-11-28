@@ -1,14 +1,3 @@
-.hero {
-  padding: 68px 0;
-  background: var(--brand-primary);
-  text-align: center;
-}
-
-.hero h1 {
-  color: var(--text-light);
-  font-size: clamp(36px, 6vw, 52px);
-}
-
 .content {
   display: grid;
   gap: 32px;

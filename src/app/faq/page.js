@@ -34,11 +34,11 @@ export default function FAQPage() {
 
   return (
     <main>
-      <section style={{ background: 'var(--brand-primary)', padding: '80px 0 60px', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>HELP CENTER</div>
-            <h1 style={{ fontSize: '48px', color: 'white', marginBottom: '15px' }}>Frequently Asked Questions</h1>
+            <div className="label-red">HELP CENTER</div>
+            <h1 style={{ marginBottom: '15px' }}>Frequently Asked Questions</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto' }}>Everything you need to know about nursing careers and Ausbildung in Germany.</p>
           </motion.div>
         </div>

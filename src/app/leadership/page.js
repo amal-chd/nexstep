@@ -9,7 +9,7 @@ export const metadata = {
 export default function LeadershipPage() {
   return (
     <main>
-      <header className="leadership-hero">
+      <header className="page-hero">
         <div className="container">
           <h1>Our Leadership</h1>
         </div>

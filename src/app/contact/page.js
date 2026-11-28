@@ -63,11 +63,11 @@ export default function ContactPage() {
   return (
     <main>
       {/* Hero */}
-      <section style={{ background: 'var(--brand-primary)', padding: '60px 0', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>GET IN TOUCH</div>
-            <h1 className="responsive-title" style={{ color: 'white', marginBottom: '15px' }}>Book Your Free Consultation</h1>
+            <div className="label-red">GET IN TOUCH</div>
+            <h1 className="responsive-title" style={{ marginBottom: '15px' }}>Book Your Free Consultation</h1>
             <p style={{ fontSize: 'min(18px, 4.5vw)', opacity: 0.85, maxWidth: '600px', margin: '0 auto', lineHeight: '1.6' }}>Take the first step toward your nursing career in Germany. Our expert counsellors are here to help.</p>
           </motion.div>
         </div>
@@ -78,7 +78,7 @@ export default function ContactPage() {
         <div className="container grid-2" style={{ gap: '60px' }}>
 
           {/* Contact Form */}
-          <div className="mobile-card" style={{ background: 'white', padding: '40px', borderRadius: '12px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', order: 1 }}>
+          <div className="mobile-card" style={{ background: 'white', padding: '40px', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-md)', order: 1 }}>
             <h2 className="responsive-subtitle" style={{ marginBottom: '25px' }}>Send Us a Message</h2>
             
             <AnimatePresence mode="wait">
@@ -110,17 +110,17 @@ export default function ContactPage() {
                   onSubmit={handleSubmit} 
                   style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}
                 >
-                  <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Full Name *" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', background: '#f8f9fa' }} />
-                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone / WhatsApp *" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', background: '#f8f9fa' }} />
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', background: '#f8f9fa' }} />
+                  <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} placeholder="Full Name *" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)' }} />
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Phone / WhatsApp *" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)' }} />
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email Address" style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)' }} />
                   
-                  <select name="service" value={formData.service} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', background: '#f8f9fa', color: 'var(--text-dark)' }}>
+                  <select name="service" value={formData.service} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)', color: 'var(--text-dark)' }}>
                     <option value="">Select Service *</option>
                     <option value="ausbildung">Nursing Ausbildung</option>
                     <option value="recruitment">Nurse Recruitment</option>
                   </select>
 
-                  <select name="qualification" value={formData.qualification} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', background: '#f8f9fa', color: 'var(--text-dark)' }}>
+                  <select name="qualification" value={formData.qualification} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)', color: 'var(--text-dark)' }}>
                     <option value="">Qualification *</option>
                     <option value="plus2">10+2 (Plus Two)</option>
                     <option value="gnm">GNM Nursing</option>
@@ -129,7 +129,7 @@ export default function ContactPage() {
                     <option value="other">Other</option>
                   </select>
 
-                  <select name="languageLevel" value={formData.languageLevel} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', background: '#f8f9fa', color: 'var(--text-dark)' }}>
+                  <select name="languageLevel" value={formData.languageLevel} onChange={handleChange} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', background: 'var(--bg-secondary)', color: 'var(--text-dark)' }}>
                     <option value="">German Language Level</option>
                     <option value="none">No German</option>
                     <option value="a1">A1</option>
@@ -138,7 +138,7 @@ export default function ContactPage() {
                     <option value="b2">B2 or higher</option>
                   </select>
 
-                  <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Your Message (optional)" rows={4} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '15px', outline: 'none', resize: 'vertical', background: '#f8f9fa' }}></textarea>
+                  <textarea name="message" value={formData.message} onChange={handleChange} placeholder="Your Message (optional)" rows={4} style={{ padding: '14px 18px', border: '1px solid var(--border-color)', borderRadius: '12px', fontSize: '15px', resize: 'vertical', background: 'var(--bg-secondary)' }}></textarea>
                   
                   {status.error && (
                     <p style={{ color: '#ef4444', fontSize: '14px', textAlign: 'center' }}>{status.error}</p>

@@ -99,8 +99,10 @@ export default function Navbar() {
       <div
         className="mobile-dropdown"
         style={{
-          transform: isMobileOpen ? 'translateX(0)' : 'translateX(100%)',
-          transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+          transform: isMobileOpen ? 'scale(1)' : 'scale(0.98)',
+          transformOrigin: 'right top',
+          opacity: isMobileOpen ? 1 : 0,
+          transition: 'transform 0.2s ease, opacity 0.2s ease',
           display: 'flex',
           pointerEvents: isMobileOpen ? 'auto' : 'none',
           visibility: isMobileOpen ? 'visible' : 'hidden',

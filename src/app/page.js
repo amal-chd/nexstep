@@ -79,6 +79,7 @@ export default function Home() {
         'Pathway to permanent residency in Germany'
       ],
       num: '01',
+      illustration: '/images/redesign/ausbildung.webp',
       icon: <GraduationCap size={32} />
     },
     {
@@ -90,6 +91,7 @@ export default function Home() {
         'Family relocation & integration assistance'
       ],
       num: '02',
+      illustration: '/images/redesign/recruitment.webp',
       icon: <Heart size={32} />
     },
     {
@@ -101,6 +103,7 @@ export default function Home() {
         'Accommodation & onboarding in Germany'
       ],
       num: '03',
+      illustration: '/images/redesign/relocation.webp',
       icon: <Globe size={32} />
     }
   ];
@@ -121,27 +124,25 @@ export default function Home() {
   ];
 
   return (
-    <main>
+    <main className="home-page">
       {/* 1. HERO SECTION */}
       <section className="hero">
-        <div className="hero-map-bg"></div>
         <div className="container hero-container">
           <div className="hero-content">
             <div className="label-red">NEXSTEP EUROPE</div>
-            <h1 className="hero-title">Step Into Your Future</h1>
+            <h1 className="hero-title">Step Into <span>Your Future</span></h1>
             <p className="hero-desc">Your trusted partner for Nursing Ausbildung and Nurse Recruitment in Germany. From language training to placement — we guide you every step of the way.</p>
             <Link href="/contact" className="btn-primary">
               BOOK FREE CONSULTATION ↗
             </Link>
           </div>
           <div className="hero-image">
-            <img src="/images/hero_family.png" alt="Begin your nursing career in Europe" style={{ borderRadius: '10px' }} />
+            <Image src="/images/redesign/nursing-team.webp" alt="Begin your nursing career in Europe" fill sizes="100vw" preload />
             <motion.div
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
-              className="hide-mobile"
-              style={{ position: 'absolute', bottom: '-20px', left: '-50px', background: 'white', padding: '15px', borderRadius: '8px', boxShadow: 'var(--shadow-md)', display: 'flex', gap: '15px', alignItems: 'center' }}
+              className="hero-placement"
             >
               <div style={{ width: '45px', height: '45px', borderRadius: '50%', background: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '22px', flexShrink: 0 }}>✓</div>
               <div>
@@ -153,36 +154,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. SERVICES SECTION */}
-      <section className="services section">
-        <div className="container">
-          <div className="label-red" style={{ justifyContent: 'center' }}>OUR SERVICES</div>
-          <h2 className="hero-title" style={{ fontSize: '36px', maxWidth: '650px', margin: '0 auto 20px' }}>Two Pathways to Your Nursing Career in Europe</h2>
-
-          <div className="services-grid">
-            {services.map((srv, i) => (
-              <Link href={i === 0 ? "/courses" : i === 1 ? "/services" : "/contact"} key={i} className="service-card" style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
-                <div className="service-number">{srv.num}</div>
-                <div className="service-content">
-                  <div className="service-icon">{srv.icon}</div>
-                  <h3 className="service-title">{srv.title}</h3>
-                  <p style={{ fontSize: '14px', marginBottom: '20px' }}>{srv.text}</p>
-                  <ul className="service-list">
-                    {srv.points.map((pt, idx) => (
-                      <li key={idx}>{pt}</li>
-                    ))}
-                  </ul>
-                  <div style={{ marginTop: 'auto', color: 'var(--brand-secondary)', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    LEARN MORE <ArrowRight size={14} />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. ABOUT US */}
+      {/* About */}
       <section className="about">
         <div className="container about-container">
           <div className="about-content">
@@ -208,7 +180,39 @@ export default function Home() {
             <Link href="/about" className="btn-primary">LEARN MORE ↗</Link>
           </div>
           <div className="about-image">
-            <img src="/images/about_consultants.png" alt="Nursing consultation session" style={{ borderRadius: '10px 10px 0 0' }} />
+            <img src="/images/redesign/consultation.webp" alt="Nursing consultation session" style={{ borderRadius: '10px 10px 0 0' }} />
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="services section">
+        <div className="container">
+          <div className="label-red" style={{ justifyContent: 'center' }}>OUR SERVICES</div>
+          <h2 className="hero-title" style={{ fontSize: '36px', maxWidth: '650px', margin: '0 auto 20px' }}>Two Pathways to Your Nursing Career in Europe</h2>
+
+          <div className="services-grid">
+            {services.map((srv, i) => (
+              <Link href={i === 0 ? "/courses" : i === 1 ? "/services" : "/contact"} key={i} className="service-card" style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
+                <div className="service-art">
+                  <Image src={srv.illustration} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw" />
+                </div>
+                <div className="service-number">{srv.num}</div>
+                <div className="service-content">
+                  <div className="service-icon">{srv.icon}</div>
+                  <h3 className="service-title">{srv.title}</h3>
+                  <p style={{ fontSize: '14px', marginBottom: '20px' }}>{srv.text}</p>
+                  <ul className="service-list">
+                    {srv.points.map((pt, idx) => (
+                      <li key={idx}>{pt}</li>
+                    ))}
+                  </ul>
+                  <div style={{ marginTop: 'auto', color: 'var(--brand-secondary)', fontWeight: '600', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    LEARN MORE <ArrowRight size={14} />
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -243,7 +247,7 @@ export default function Home() {
         <div className="container">
           <div className="faq-container">
             <div className="faq-image-side">
-              <img src="/images/faq_travelers.png" alt="Nurses preparing for Germany" />
+              <img src="/images/redesign/trainee.webp" alt="Nurses preparing for Germany" />
               <div className="faq-badge">
                 <div style={{ background: 'var(--brand-secondary)', color: 'white', padding: '5px', borderRadius: '50%' }}><CheckCircle size={16} /></div>
                 <div>Guaranteed Placement</div>
@@ -262,11 +266,11 @@ export default function Home() {
               <div style={{ marginTop: '30px' }}>
                 {faqs.map((faq) => (
                   <div key={faq.id} className={`faq-item ${activeFaq === faq.id ? 'active' : ''}`}>
-                    <div className={`faq-question ${activeFaq === faq.id ? 'active' : ''}`} onClick={() => setActiveFaq(faq.id === activeFaq ? null : faq.id)}>
+                    <button type="button" className={`faq-question ${activeFaq === faq.id ? 'active' : ''}`} aria-expanded={activeFaq === faq.id} aria-controls={`home-faq-${faq.id}`} onClick={() => setActiveFaq(faq.id === activeFaq ? null : faq.id)}>
                       <span>{activeFaq === faq.id ? '🟢' : '⚫'} {faq.q}</span>
                       <ChevronDown size={18} style={{ transform: activeFaq === faq.id ? 'rotate(180deg)' : 'none', transition: '0.3s' }} />
-                    </div>
-                    <div className="faq-answer">
+                    </button>
+                    <div id={`home-faq-${faq.id}`} className="faq-answer">
                       <p style={{ color: 'var(--text-gray)', paddingLeft: '25px' }}>{faq.a}</p>
                     </div>
                   </div>
@@ -278,12 +282,12 @@ export default function Home() {
       </section>
 
       {/* 7. QUICK CONTACT */}
-      <section className="section" style={{ paddingBottom: '40px' }}>
-        <div className="container" style={{ display: 'flex', gap: '30px', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: '300px' }}>
-            <img src="/images/contact_agent.png" alt="NexStep Europe support team" style={{ width: '100%', borderRadius: '4px' }} />
+      <section className="section home-contact">
+        <div className="container home-contact-grid">
+          <div className="home-contact-art">
+            <img src="/images/redesign/support.webp" alt="NexStep Europe support team" style={{ width: '100%', borderRadius: '4px' }} />
           </div>
-          <div style={{ flex: 1, minWidth: '300px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className="home-contact-panel">
             <AnimatePresence mode="wait">
               {contactStatus.success ? (
                 <motion.div 
@@ -335,14 +339,14 @@ export default function Home() {
       </section>
 
       {/* 8. BLOG SECTION */}
-      <section className="section bg-secondary">
+      <section className="section bg-secondary home-blog">
         <div className="container">
           <div className="label-red" style={{ justifyContent: 'center' }}>INSIGHTS & GUIDES</div>
           <h2 className="hero-title" style={{ fontSize: '36px', textAlign: 'center', marginBottom: '40px' }}>Latest News & Articles<br />From Our Blog</h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
+          <div className="home-blog-grid">
             {blogs.map((b) => (
-              <div key={b.id} style={{ background: 'white', borderRadius: '4px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+              <article key={b.id} className="home-blog-card">
                 <div style={{ position: 'relative' }}>
                   <img src={b.img} alt={b.title} style={{ width: '100%', height: '220px', objectFit: 'cover' }} />
                   <div style={{ position: 'absolute', bottom: '15px', left: '15px', background: 'var(--brand-primary)', color: 'white', padding: '5px 10px', fontSize: '12px', fontWeight: 'bold', borderRadius: '2px' }}>
@@ -353,7 +357,7 @@ export default function Home() {
                   <h3 style={{ fontSize: '18px', marginBottom: '15px' }}>{b.title}</h3>
                   <Link href="/blog" style={{ color: 'var(--brand-secondary)', fontWeight: '600', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>READ MORE ▶</Link>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>

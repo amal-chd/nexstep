@@ -10,6 +10,7 @@ export default function Footer() {
 
   return (
     <footer>
+      {pathname === '/' && <div className="footer-landscape" aria-hidden="true" />}
       {/* Footer Top CTA Banner */}
       <div className="footer-cta">
         <div className="container footer-cta-container">

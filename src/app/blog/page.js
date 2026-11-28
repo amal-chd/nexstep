@@ -67,11 +67,11 @@ export default function BlogPage() {
   return (
     <main>
       {/* Hero */}
-      <section style={{ background: 'var(--brand-primary)', padding: '80px 0 60px', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>INSIGHTS & GUIDES</div>
-            <h1 style={{ fontSize: '48px', color: 'white', marginBottom: '15px' }}>Blog & Resources</h1>
+            <div className="label-red">INSIGHTS & GUIDES</div>
+            <h1 style={{ marginBottom: '15px' }}>Blog & Resources</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto', marginBottom: '30px' }}>Expert guides, real stories, and essential information for your nursing career in Germany.</p>
             
             <div style={{ maxWidth: '500px', margin: '0 auto', background: 'white', borderRadius: '30px', display: 'flex', alignItems: 'center', padding: '0 20px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
@@ -100,7 +100,7 @@ export default function BlogPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
               {filteredArticles.map((a, i) => (
                 <motion.div key={a.id || i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                  style={{ background: 'white', borderRadius: '8px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)', transition: 'transform 0.3s', cursor: 'pointer' }}>
+                  style={{ background: 'white', borderRadius: 'var(--radius)', overflow: 'hidden', boxShadow: 'var(--shadow-sm)', transition: 'transform 0.3s', cursor: 'pointer' }}>
                   <div style={{ position: 'relative' }}>
                     <img src={a.img || a.image} alt={a.title} style={{ width: '100%', height: '220px', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', top: '15px', left: '15px', background: 'var(--brand-secondary)', color: 'white', padding: '4px 12px', fontSize: '12px', fontWeight: '600', borderRadius: '3px' }}>

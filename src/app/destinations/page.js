@@ -26,11 +26,11 @@ export default function DestinationsPage() {
   return (
     <main>
       {/* Hero */}
-      <section style={{ background: 'var(--brand-primary)', padding: '80px 0 60px', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>DESTINATION</div>
-            <h1 style={{ fontSize: '48px', color: 'white', marginBottom: '15px' }}>Nursing Careers in Germany</h1>
+            <div className="label-red">DESTINATION</div>
+            <h1 style={{ marginBottom: '15px' }}>Nursing Careers in Germany</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '650px', margin: '0 auto' }}>Discover why Germany is the #1 destination for international nurses — with 36,000+ open positions, competitive salaries, and a clear path to permanent residency.</p>
           </motion.div>
         </div>
@@ -64,7 +64,7 @@ export default function DestinationsPage() {
             {whyGermany.map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
                 style={{ display: 'flex', gap: '18px', alignItems: 'flex-start' }}>
-                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {item.icon}
                 </div>
                 <div>
@@ -87,12 +87,12 @@ export default function DestinationsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '25px' }}>
             {cities.map((city, i) => (
               <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
-                style={{ background: 'white', padding: '30px', borderRadius: '8px', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--brand-secondary)' }}>
+                style={{ background: 'white', padding: '30px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', borderLeft: '4px solid var(--brand-secondary)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                   <h3 style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <MapPin size={18} color="var(--brand-secondary)" /> {city.name}
                   </h3>
-                  <span style={{ background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', padding: '4px 10px', borderRadius: '15px', fontSize: '12px', fontWeight: '600' }}>
+                  <span style={{ background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', padding: '4px 10px', borderRadius: '15px', fontSize: '12px', fontWeight: '600' }}>
                     {city.openings} jobs
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export default function DestinationsPage() {
             <h2 style={{ fontSize: '36px' }}>Two Pathways to Germany</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px', maxWidth: '900px', margin: '0 auto' }}>
-            <div style={{ background: 'white', padding: '35px', borderRadius: '8px', boxShadow: 'var(--shadow-md)', borderTop: '4px solid var(--brand-primary)' }}>
+            <div style={{ background: 'white', padding: '35px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', borderTop: '4px solid var(--brand-primary)' }}>
               <h3 style={{ fontSize: '22px', color: 'var(--brand-primary)', marginBottom: '15px' }}>Nursing Ausbildung</h3>
               <p style={{ fontSize: '14px', color: 'var(--text-gray)', marginBottom: '20px' }}>3-year training program for fresh graduates (10+2).</p>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '25px' }}>
@@ -123,7 +123,7 @@ export default function DestinationsPage() {
               </ul>
               <Link href="/courses" className="btn-primary" style={{ display: 'inline-flex' }}>LEARN MORE ↗</Link>
             </div>
-            <div style={{ background: 'white', padding: '35px', borderRadius: '8px', boxShadow: 'var(--shadow-md)', borderTop: '4px solid var(--brand-secondary)' }}>
+            <div style={{ background: 'white', padding: '35px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', borderTop: '4px solid var(--brand-secondary)' }}>
               <h3 style={{ fontSize: '22px', color: 'var(--brand-secondary)', marginBottom: '15px' }}>Nurse Recruitment</h3>
               <p style={{ fontSize: '14px', color: 'var(--text-gray)', marginBottom: '20px' }}>Direct placement for qualified nurses (GNM/BSc/MSc).</p>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '25px' }}>
@@ -140,11 +140,11 @@ export default function DestinationsPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: 'var(--brand-primary)', padding: '60px 0', textAlign: 'center', color: 'white' }}>
+      <section className="page-cta">
         <div className="container">
-          <h2 style={{ color: 'white', fontSize: '36px', marginBottom: '15px' }}>Ready to Start Your Career in Germany?</h2>
+          <h2 style={{ fontSize: '36px', marginBottom: '15px' }}>Ready to Start Your Career in Germany?</h2>
           <p style={{ opacity: 0.85, marginBottom: '30px', fontSize: '16px' }}>Book a free consultation and get your personalized pathway assessment within 24 hours.</p>
-          <Link href="/contact" className="btn-primary" style={{ background: 'var(--brand-secondary)' }}>BOOK FREE CONSULTATION ↗</Link>
+          <Link href="/contact" className="btn-primary">BOOK FREE CONSULTATION ↗</Link>
         </div>
       </section>
     </main>

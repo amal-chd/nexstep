@@ -1,33 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root {
   --bg-primary: #FFFFFF;
-  --bg-secondary: #F6F2E9;  /* warm ivory */
-  --bg-dark: #131E3B;       /* deep brand navy */
+  --bg-secondary: #eef7ff;
+  --bg-dark: #111e2d;
 
-  --brand-navy: #14203F;    /* emblem / darkest navy */
-  --brand-primary: #17274F; /* Primary Navy */
-  --brand-primary-hover: #0F1B3A;
+  --brand-navy: #172c45;
+  --brand-primary: #152438;
+  --brand-primary-hover: #28435f;
 
-  --brand-secondary: #C6A15B; /* Champagne Gold accent */
-  --brand-secondary-hover: #AD8843;
+  --brand-secondary: #245a89;
+  --brand-secondary-hover: #17466e;
 
-  --brand-cream: #EFE9D6;   /* warm ivory / on-dark */
-  --brand-taupe: #A9A296;   /* muted taupe */
+  --brand-cream: #e8f4ff;
+  --brand-taupe: #52738e;
 
-  --text-dark: #14203F;     /* navy ink */
-  --text-gray: #5E6377;     /* slate */
+  --text-dark: #13253a;
+  --text-gray: #445b6f;
   --text-muted: #94A3B8;    /* muted slate (admin) */
   --text-light: #FFFFFF;
 
-  --border-color: #E7E2D6;  /* warm border */
-  --shadow-sm: 0 6px 18px rgba(20, 32, 63, 0.06);
-  --shadow-md: 0 18px 45px rgba(20, 32, 63, 0.10);
+  --border-color: #d9e6f0;
+  --shadow-sm: 0 8px 24px #203f5c0e;
+  --shadow-md: 0 22px 54px #183d6420;
 
-  --radius: 12px;
+  --radius: 20px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-  --font-main: 'Jost', sans-serif;
+  --font-main: 'DM Sans', system-ui, sans-serif;
+  --font-heading: 'Manrope', var(--font-main);
 }
 
 html { scroll-behavior: smooth; }
@@ -83,7 +84,7 @@ a {
   padding: 88px 0;
 }
 
-/* Warm ivory section background (used across pages) */
+/* Alternate section background */
 .bg-secondary {
   background-color: var(--bg-secondary);
 }
@@ -382,16 +383,6 @@ body.nav-open .chatbot-container {
   z-index: 2;
 }
 
-.hero-map-bg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 120%;
-  opacity: 0.1;
-  z-index: 1;
-}
-
 @media (max-width: 992px) {
   .hero-container {
     flex-direction: column;
@@ -603,19 +594,8 @@ body.nav-open .chatbot-container {
   }
 }
 
-.leadership-hero,
 .leadership-intro {
   text-align: center;
-}
-
-.leadership-hero {
-  padding: 68px 0;
-  background: var(--brand-primary);
-}
-
-.leadership-hero h1 {
-  color: var(--text-light);
-  font-size: clamp(36px, 6vw, 52px);
 }
 
 .leadership-intro h2 {

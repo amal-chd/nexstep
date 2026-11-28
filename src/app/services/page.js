@@ -23,11 +23,11 @@ export default function ServicesPage() {
   return (
     <main>
       {/* Hero */}
-      <section style={{ background: 'var(--brand-primary)', padding: '80px 0 60px', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>OUR SERVICES</div>
-            <h1 style={{ fontSize: '48px', color: 'white', marginBottom: '15px' }}>Nurse Recruitment</h1>
+            <div className="label-red">OUR SERVICES</div>
+            <h1 style={{ marginBottom: '15px' }}>Nurse Recruitment</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '650px', margin: '0 auto' }}>Direct placement of qualified nurses into permanent positions at top German hospitals. Salary range: EUR 2,800 – EUR 4,200/month.</p>
           </motion.div>
         </div>
@@ -54,7 +54,7 @@ export default function ServicesPage() {
             </Link>
           </div>
           <div>
-            <img src="/images/about_consultants.png" alt="Nurse recruitment consultation" style={{ width: '100%', borderRadius: '8px' }} />
+            <img src="/images/redesign/consultation.webp" alt="Nurse recruitment consultation" style={{ width: '100%', borderRadius: 'var(--radius)' }} />
           </div>
         </div>
       </section>
@@ -69,8 +69,8 @@ export default function ServicesPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '30px' }}>
             {benefits.map((b, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                style={{ background: 'white', padding: '35px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-sm)' }}>
-                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                style={{ background: 'white', padding: '35px 25px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)' }}>
+                <div style={{ width: '55px', height: '55px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
                   {b.icon}
                 </div>
                 <h3 style={{ fontSize: '20px', marginBottom: '10px' }}>{b.title}</h3>
@@ -109,9 +109,9 @@ export default function ServicesPage() {
       </section>
 
       {/* Salary CTA */}
-      <section style={{ background: 'var(--brand-primary)', padding: '60px 0', textAlign: 'center', color: 'white' }}>
+      <section className="page-cta">
         <div className="container">
-          <h2 style={{ color: 'white', fontSize: '36px', marginBottom: '15px' }}>Earn EUR 2,800 – EUR 4,200/month as a nurse in Germany</h2>
+          <h2 style={{ fontSize: '36px', marginBottom: '15px' }}>Earn EUR 2,800 – EUR 4,200/month as a nurse in Germany</h2>
           <p style={{ opacity: 0.85, marginBottom: '30px', fontSize: '16px' }}>Plus night/weekend bonuses, annual increments, 25–30 days paid leave, and comprehensive social security.</p>
           <Link href="/contact" className="btn-primary" style={{ background: 'var(--brand-secondary)', color: 'white' }}>BOOK FREE CONSULTATION ↗</Link>
         </div>

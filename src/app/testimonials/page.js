@@ -47,11 +47,11 @@ export default function TestimonialsPage() {
   return (
     <main>
       {/* Hero */}
-      <section style={{ background: 'var(--brand-primary)', padding: '80px 0 60px', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>SUCCESS STORIES</div>
-            <h1 style={{ fontSize: '48px', color: 'white', marginBottom: '15px' }}>Testimonials</h1>
+            <div className="label-red">SUCCESS STORIES</div>
+            <h1 style={{ marginBottom: '15px' }}>Testimonials</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto' }}>Hear from nurses who have successfully built their careers in Germany with NexStep Europe.</p>
           </motion.div>
         </div>
@@ -63,7 +63,7 @@ export default function TestimonialsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
             {testimonials.map((t, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                style={{ background: 'white', padding: '35px 30px', borderRadius: '8px', boxShadow: 'var(--shadow-md)', position: 'relative', borderTop: '4px solid var(--brand-secondary)' }}>
+                style={{ background: 'white', padding: '35px 30px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-md)', position: 'relative', borderTop: '4px solid var(--brand-secondary)' }}>
                 <div style={{ display: 'flex', gap: '3px', marginBottom: '15px' }}>
                   {[...Array(t.rating)].map((_, j) => (
                     <Star key={j} size={16} fill="var(--brand-secondary)" color="var(--brand-secondary)" />

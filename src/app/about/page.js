@@ -15,11 +15,11 @@ export default function AboutPage() {
   return (
     <main>
       {/* Hero */}
-      <section style={{ background: 'var(--brand-primary)', padding: '80px 0 60px', color: 'white', textAlign: 'center' }}>
+      <section className="page-hero">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <div className="label-red" style={{ justifyContent: 'center', color: 'var(--brand-secondary)' }}>ABOUT US</div>
-            <h1 style={{ fontSize: '48px', color: 'white', marginBottom: '15px' }}>About NexStep Europe</h1>
+            <div className="label-red">ABOUT US</div>
+            <h1 style={{ marginBottom: '15px' }}>About NexStep Europe</h1>
             <p style={{ fontSize: '18px', opacity: 0.85, maxWidth: '600px', margin: '0 auto' }}>Step Into Your Future — Your trusted partner for nursing careers in Germany.</p>
           </motion.div>
         </div>
@@ -46,7 +46,7 @@ export default function AboutPage() {
             </ul>
           </div>
           <div>
-            <img src="/images/about_consultants.png" alt="About NexStep Europe" style={{ width: '100%', borderRadius: '8px' }} />
+            <img src="/images/redesign/consultation.webp" alt="About NexStep Europe" style={{ width: '100%', borderRadius: 'var(--radius)' }} />
           </div>
         </div>
       </section>
@@ -61,8 +61,8 @@ export default function AboutPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '30px' }}>
             {values.map((v, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                style={{ background: 'white', padding: '35px 25px', borderRadius: '8px', boxShadow: 'var(--shadow-sm)', textAlign: 'center' }}>
-                <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(198,161,91,0.14)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
+                style={{ background: 'white', padding: '35px 25px', borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-sm)', textAlign: 'center' }}>
+                <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--bg-secondary)', color: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px' }}>
                   {v.icon}
                 </div>
                 <h3 style={{ fontSize: '20px', marginBottom: '10px' }}>{v.title}</h3>
@@ -81,11 +81,11 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section style={{ background: 'var(--brand-primary)', padding: '60px 0', textAlign: 'center', color: 'white' }}>
+      <section className="page-cta">
         <div className="container">
-          <h2 style={{ color: 'white', fontSize: '36px', marginBottom: '15px' }}>Ready to Step Into Your Future?</h2>
+          <h2 style={{ fontSize: '36px', marginBottom: '15px' }}>Ready to Step Into Your Future?</h2>
           <p style={{ opacity: 0.85, marginBottom: '30px', fontSize: '16px' }}>Book a free consultation call and we will assess your eligibility within 24 hours.</p>
-          <Link href="/contact" className="btn-primary" style={{ background: 'var(--brand-secondary)' }}>BOOK FREE CONSULTATION ↗</Link>
+          <Link href="/contact" className="btn-primary">BOOK FREE CONSULTATION ↗</Link>
         </div>
       </section>
     </main>

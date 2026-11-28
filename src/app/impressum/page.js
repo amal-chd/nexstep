@@ -21,7 +21,7 @@ export const metadata = {
 export default function ImpressumPage() {
   return (
     <main lang="de">
-      <header className={styles.hero}>
+      <header className="page-hero">
         <div className="container">
           <h1>Impressum</h1>
         </div>

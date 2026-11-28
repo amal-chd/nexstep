@@ -4,6 +4,7 @@ import Chatbot from '@/components/Chatbot';
 import ScrollToTop from '@/components/ScrollToTop';
 import { AuthProvider } from '@/context/AuthContext';
 import "./globals.css";
+import "./redesign.css";
 
 export const metadata = {
   title: "NexStep Europe | Nursing Ausbildung & Medical Careers in Germany",
