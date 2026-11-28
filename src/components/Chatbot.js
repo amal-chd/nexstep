@@ -119,6 +119,7 @@ export default function Chatbot() {
           width: 'calc(100% - 50px)',
           maxWidth: '350px',
           height: '500px',
+          maxHeight: 'calc(100dvh - 50px)',
           background: 'white',
           border: '1px solid var(--border-color)',
           borderRadius: '20px',
@@ -180,6 +181,7 @@ export default function Chatbot() {
               lineHeight: '1.5',
               boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
               whiteSpace: 'pre-line',
+              overflowWrap: 'anywhere',
               position: 'relative'
             }}>
               {msg.text.split('**').map((part, i) => i % 2 === 1 ? <strong key={i} style={{ color: 'var(--brand-secondary)', fontWeight: '800' }}>{part}</strong> : part)}
@@ -241,6 +243,7 @@ export default function Chatbot() {
             disabled={step >= stepsFlow.length}
             style={{
               flex: 1,
+              minWidth: 0,
               background: '#f8f9fa',
               border: '1px solid var(--border-color)',
               color: 'var(--text-dark)',

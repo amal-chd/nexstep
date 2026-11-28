@@ -42,7 +42,7 @@ export default function Footer() {
                 placeholder="Email Address"
                 style={{
                   width: '100%',
-                  padding: '12px 15px',
+                  padding: '12px 58px 12px 15px',
                   border: 'none',
                   borderRadius: '4px',
                   background: 'rgba(255,255,255,0.1)',
@@ -99,15 +99,15 @@ export default function Footer() {
             <h4>Contact Info</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
               <div style={{ display: 'flex', gap: '10px' }}>
-                <MapPin size={18} color="var(--brand-secondary)" style={{ marginTop: '4px', flexShrink: 0 }} />
+                <MapPin size={18} color="var(--brand-cream)" style={{ marginTop: '4px', flexShrink: 0 }} />
                 <p style={{ fontSize: '14px', lineHeight: '1.6' }}>Kerala, India</p>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
-                <Phone size={18} color="var(--brand-secondary)" style={{ flexShrink: 0 }} />
+                <Phone size={18} color="var(--brand-cream)" style={{ flexShrink: 0 }} />
                 <a href="tel:+919847300744" style={{ fontSize: '14px' }}>+91 9847 300 744</a>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
-                <Mail size={18} color="var(--brand-secondary)" style={{ flexShrink: 0 }} />
+                <Mail size={18} color="var(--brand-cream)" style={{ flexShrink: 0 }} />
                 <a href="mailto:karriere@nexstepeurope.de" style={{ fontSize: '14px' }}>karriere@nexstepeurope.de</a>
               </div>
             </div>
@@ -127,7 +127,7 @@ export default function Footer() {
           fontSize: '12px'
         }}>
           <p>© Copyright 2025 NexStep Europe. All rights reserved. — Step Into Your Future</p>
-          <Link href="/admin/login" style={{ opacity: 0.3, color: 'white', textDecoration: 'none' }}>Admin Login</Link>
+          <Link href="/admin/login">Admin Login</Link>
         </div>
       </div>
     </footer>

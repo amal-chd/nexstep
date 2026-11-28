@@ -309,7 +309,7 @@ export default function Home() {
                     <p style={{ color: 'var(--text-gray)', fontSize: '15px', marginBottom: '20px' }}>Book a free consultation with our team. We&apos;ll assess your eligibility and guide you through the best pathway — Nursing Ausbildung or Direct Recruitment.</p>
                   </div>
                   <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '15px' }}>
+                    <div className="home-contact-fields">
                       <input type="text" placeholder="Full Name *" value={contactForm.fullName} onChange={(e) => setContactForm({...contactForm, fullName: e.target.value})} className="form-field" />
                       <input type="tel" placeholder="Phone *" value={contactForm.phone} onChange={(e) => setContactForm({...contactForm, phone: e.target.value})} className="form-field" />
                     </div>
@@ -324,15 +324,15 @@ export default function Home() {
               )}
             </AnimatePresence>
             
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '20px', marginTop: '10px' }}>
-              <div style={{ display: 'flex', gap: '15px' }}>
-                <div style={{ background: 'var(--brand-secondary)', color: 'white', padding: '10px', borderRadius: '50%', height: '40px', width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><Phone size={20} /></div>
-                <div><h4 style={{ fontSize: '14px' }}>Call Us</h4><p style={{ color: 'var(--text-gray)', fontSize: '14px' }}>+91 9847 300 744</p></div>
-              </div>
-              <div style={{ display: 'flex', gap: '15px' }}>
-                <div style={{ background: 'var(--brand-secondary)', color: 'white', padding: '10px', borderRadius: '50%', height: '40px', width: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Mail size={20} /></div>
-                <div><h4 style={{ fontSize: '14px' }}>Email Us</h4><p style={{ color: 'var(--text-gray)', fontSize: '14px' }}>karriere@nexstepeurope.de</p></div>
-              </div>
+            <div className="home-contact-links">
+              <a href="tel:+919847300744" className="home-contact-link">
+                <span className="page-icon"><Phone size={20} aria-hidden="true" /></span>
+                <div><h4>Call Us</h4><p>+91 9847 300 744</p></div>
+              </a>
+              <a href="mailto:karriere@nexstepeurope.de" className="home-contact-link">
+                <span className="page-icon"><Mail size={20} aria-hidden="true" /></span>
+                <div><h4>Email Us</h4><p>karriere@nexstepeurope.de</p></div>
+              </a>
             </div>
           </div>
         </div>

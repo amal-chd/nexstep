@@ -102,7 +102,7 @@ export default function CoursesPage() {
           </div>
           <div className="page-grid page-grid-narrow">
             {requirements.map((req, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
                 className="page-card page-card-row">
                 <div className="page-icon">
                   {i + 1}
