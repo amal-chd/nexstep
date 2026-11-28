@@ -138,18 +138,6 @@ export default function Home() {
           </div>
           <div className="hero-image">
             <Image src="/images/redesign/nursing-team.webp" alt="Begin your nursing career in Europe" fill sizes="100vw" preload />
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.5, duration: 1 }}
-              className="hero-placement"
-            >
-              <div style={{ width: '45px', height: '45px', borderRadius: '50%', background: 'var(--brand-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '22px', flexShrink: 0 }}>✓</div>
-              <div>
-                <strong style={{ display: 'block', fontSize: '14px', color: 'var(--brand-primary)' }}>Placement Confirmed!</strong>
-                <span style={{ fontSize: '12px', color: 'var(--text-gray)' }}>Ready for Germany</span>
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>
