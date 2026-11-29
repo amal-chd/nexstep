@@ -565,7 +565,7 @@ body.nav-open .chatbot-container {
 
 .leadership-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -597,12 +597,18 @@ body.nav-open .chatbot-container {
   font-size: 24px;
 }
 
-.leadership-credential {
+.leadership-detail {
   margin-top: 4px;
   font-size: 14px;
 }
 
-@media (max-width: 740px) {
+@media (max-width: 1040px) {
+  .leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
   .leadership-grid {
     grid-template-columns: minmax(0, 360px);
     justify-content: center;
