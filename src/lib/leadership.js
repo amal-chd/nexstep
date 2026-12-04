@@ -14,13 +14,13 @@ export const leadership = [
     portraitPosition: 'center 48%',
   },
   {
-    name: 'Tomy Ozhakanate Kuriyakose',
-    role: 'Director of International Operations',
-    portrait: '/images/leadership/tomy-ozhakanate-kuriyakose.webp',
-  },
-  {
     name: 'Max Maul',
     role: 'Director of Talent Acquisition Europe',
     portrait: '/images/leadership/max-maul.webp',
+  },
+  {
+    name: 'Tomy Ozhakanate Kuriyakose',
+    role: 'Director of International Operations',
+    portrait: '/images/leadership/tomy-ozhakanate-kuriyakose.webp',
   },
 ];

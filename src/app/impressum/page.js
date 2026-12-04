@@ -1,3 +1,4 @@
+import { phoneHref, phoneNumber } from '@/lib/contact';
 import styles from './page.module.css';
 
 // Fill in the verified operator details and applicable disclosures before publishing.
@@ -53,7 +54,7 @@ export default function ImpressumPage() {
           <address>
             <a href="mailto:karriere@nexstepeurope.de">karriere@nexstepeurope.de</a>
             <br />
-            <a href="tel:+919847300744">+91 9847 300 744</a>
+            <a href={phoneHref}>{phoneNumber}</a>
           </address>
         </section>
 

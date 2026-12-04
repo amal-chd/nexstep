@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneHref, phoneNumber } from '@/lib/contact';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, Loader2 } from 'lucide-react';
@@ -32,7 +33,7 @@ export default function ContactPage() {
     }
 
     if (!db) {
-      setStatus({ loading: false, success: false, error: 'Online submissions are temporarily unavailable. Please email karriere@nexstepeurope.de or call +91 9847 300 744.' });
+      setStatus({ loading: false, success: false, error: `Online submissions are temporarily unavailable. Please email karriere@nexstepeurope.de or call ${phoneNumber}.` });
       return;
     }
 
@@ -171,7 +172,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 style={{ marginBottom: '5px' }}>Call / WhatsApp</h4>
-                  <a href="tel:+919847300744" style={{ color: 'var(--brand-primary)', fontWeight: '700', fontSize: '20px' }}>+91 9847 300 744</a>
+                  <a href={phoneHref} style={{ color: 'var(--brand-primary)', fontWeight: '700', fontSize: '20px' }}>{phoneNumber}</a>
                 </div>
               </div>
 

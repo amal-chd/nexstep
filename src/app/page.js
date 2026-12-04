@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneHref, phoneNumber } from '@/lib/contact';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Stethoscope, BookOpen, GraduationCap, Building, ChevronDown, CheckCircl
 import { motion, AnimatePresence } from 'framer-motion';
 import { db } from '@/lib/firebase';
 import { ceo } from '@/lib/leadership';
+import LeadershipGrid from '@/components/LeadershipGrid';
 import { collection, query, orderBy, limit, getDocs, addDoc, serverTimestamp } from 'firebase/firestore';
 
 export default function Home() {
@@ -48,7 +50,7 @@ export default function Home() {
       return;
     }
     if (!db) {
-      setContactStatus({ loading: false, success: false, error: 'Online submissions are temporarily unavailable. Please email karriere@nexstepeurope.de or call +91 9847 300 744.' });
+      setContactStatus({ loading: false, success: false, error: `Online submissions are temporarily unavailable. Please email karriere@nexstepeurope.de or call ${phoneNumber}.` });
       return;
     }
     setContactStatus({ loading: true, success: false, error: null });
@@ -313,9 +315,9 @@ export default function Home() {
             </AnimatePresence>
             
             <div className="home-contact-links">
-              <a href="tel:+919847300744" className="home-contact-link">
+              <a href={phoneHref} className="home-contact-link">
                 <span className="page-icon"><Phone size={20} aria-hidden="true" /></span>
-                <div><h4>Call Us</h4><p>+91 9847 300 744</p></div>
+                <div><h4>Call Us</h4><p>{phoneNumber}</p></div>
               </a>
               <a href="mailto:karriere@nexstepeurope.de" className="home-contact-link">
                 <span className="page-icon"><Mail size={20} aria-hidden="true" /></span>
@@ -348,6 +350,14 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section page-section-tint" aria-labelledby="home-leadership-title">
+        <div className="container">
+          <div className="page-heading">
+            <h2 id="home-leadership-title">Our Leadership</h2>
+          </div>
+          <LeadershipGrid nameHeading="h3" />
         </div>
       </section>
     </main>

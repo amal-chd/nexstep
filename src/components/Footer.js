@@ -1,4 +1,5 @@
 "use client";
+import { phoneHref, phoneNumber } from '@/lib/contact';
 import Link from 'next/link';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -20,7 +21,7 @@ export default function Footer() {
           </div>
           <div className="footer-phone">
             <span style={{ fontSize: '32px' }}>✆</span>
-            <a href="tel:+919847300744" style={{ color: 'white' }}>+91 9847 300 744</a>
+            <a href={phoneHref} style={{ color: 'white' }}>{phoneNumber}</a>
           </div>
         </div>
       </div>
@@ -104,7 +105,7 @@ export default function Footer() {
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
                 <Phone size={18} color="var(--brand-cream)" style={{ flexShrink: 0 }} />
-                <a href="tel:+919847300744" style={{ fontSize: '14px' }}>+91 9847 300 744</a>
+                <a href={phoneHref} style={{ fontSize: '14px' }}>{phoneNumber}</a>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
                 <Mail size={18} color="var(--brand-cream)" style={{ flexShrink: 0 }} />

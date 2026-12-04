@@ -87,6 +87,62 @@ button, input, select, textarea {
   white-space: nowrap;
 }
 
+.brand-logo {
+  --logo-size: var(--logo-base-size);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--logo-size) * 0.22);
+  color: var(--brand-navy);
+  white-space: nowrap;
+}
+
+.brand-logo img {
+  display: block;
+  flex: none;
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
+.brand-logo-dark {
+  color: var(--brand-cream);
+}
+
+.brand-logo-dark img {
+  border-radius: 50%;
+  outline: 1px solid var(--text-muted);
+  outline-offset: -1px;
+}
+
+.brand-wordmark {
+  display: grid;
+  gap: calc(var(--logo-size) * 0.07);
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--logo-size) * 0.48);
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+
+.brand-region {
+  color: var(--brand-taupe);
+  font-size: max(9px, calc(var(--logo-size) * 0.21));
+  font-weight: 700;
+  letter-spacing: 0.34em;
+}
+
+.brand-logo-dark .brand-region {
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .nav-logo .brand-logo {
+    --logo-size: 40px;
+  }
+}
+
 .navbar .hamburger,
 .mobile-menu-close {
   width: 44px;

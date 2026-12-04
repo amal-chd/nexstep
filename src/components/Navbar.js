@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneHref, phoneNumber } from '@/lib/contact';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -65,7 +66,7 @@ export default function Navbar() {
         </div>
 
         <div className="nav-actions">
-          <a href="tel:+919847300744" className="nav-phone">+91 9847 300 744</a>
+          <a href={phoneHref} className="nav-phone">{phoneNumber}</a>
           <Link href="/contact" className="btn-primary">BOOK CONSULTATION ↗</Link>
         </div>
 
@@ -111,7 +112,7 @@ export default function Navbar() {
 
           <div className="mobile-menu-actions">
             <div className="mobile-menu-label">Get in touch</div>
-            <a href="tel:+919847300744" className="nav-phone">+91 9847 300 744</a>
+            <a href={phoneHref} className="nav-phone">{phoneNumber}</a>
             <Link href="/contact" className="btn-primary" onClick={closeMenu}>FREE CONSULTATION ↗</Link>
           </div>
         </div>

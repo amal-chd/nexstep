@@ -1,4 +1,5 @@
 "use client";
+import { phoneNumber } from '@/lib/contact';
 import { useState, useEffect, useRef } from 'react';
 import { MessageSquare, X, Send } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -33,7 +34,7 @@ export default function Chatbot() {
     { field: 'phone', nextQ: 'Which service are you interested in?' },
     { field: 'service', nextQ: 'What is your current qualification? (e.g., 10+2, GNM, BSc Nursing, MSc Nursing)', options: ['Nursing Ausbildung', 'Direct Nurse Recruitment'] },
     { field: 'qualification', nextQ: 'What is your current German language level?', options: ['GNM', 'BSc Nursing', 'Post Basic', 'Other'] },
-    { field: 'languageLevel', nextQ: 'Thank you! 🎉 Our team will review your profile and contact you within 24 hours with a personalized pathway. Meanwhile, feel free to call us at +91 9847 300 744.', options: ['None (Beginner)', 'A1', 'A2', 'B1', 'B2+'] }
+    { field: 'languageLevel', nextQ: `Thank you! 🎉 Our team will review your profile and contact you within 24 hours with a personalized pathway. Meanwhile, feel free to call us at ${phoneNumber}.`, options: ['None (Beginner)', 'A1', 'A2', 'B1', 'B2+'] }
   ];
 
   const handleSend = async (e, manualValue = null) => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { phoneHref, phoneNumber } from '@/lib/contact';
 import Link from 'next/link';
 import { GraduationCap, BookOpen, Clock, Euro, CheckCircle, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -124,7 +125,7 @@ export default function CoursesPage() {
           <p style={{ opacity: 0.85, marginBottom: '30px', fontSize: '16px' }}>Book a free eligibility assessment. We will evaluate your profile and guide you to the right pathway.</p>
           <div style={{ display: 'flex', gap: '15px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/contact" className="btn-primary">BOOK FREE CONSULTATION ↗</Link>
-            <a href="tel:+919847300744" className="btn-primary btn-outline">CALL +91 9847 300 744</a>
+            <a href={phoneHref} className="btn-primary btn-outline">CALL {phoneNumber}</a>
           </div>
         </div>
       </section>
