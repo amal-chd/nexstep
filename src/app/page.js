@@ -181,11 +181,11 @@ export default function Home() {
           <div className="label-red" style={{ justifyContent: 'center' }}>OUR SERVICES</div>
           <h2 className="hero-title" style={{ fontSize: '36px', maxWidth: '650px', margin: '0 auto 20px' }}>Two Pathways to Your Nursing Career in Europe</h2>
 
-          <div className="services-grid">
+          <div className="services-grid mobile-card-track" role="region" aria-label="Our services" tabIndex={0}>
             {services.map((srv, i) => (
               <Link href={i === 0 ? "/courses" : i === 1 ? "/services" : "/contact"} key={i} className="service-card" style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}>
                 <div className="service-art">
-                  <Image src={srv.illustration} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 992px) 50vw, 33vw" />
+                  <Image src={srv.illustration} alt="" fill sizes="(max-width: 768px) min(82vw, 320px), (max-width: 992px) 50vw, 33vw" />
                 </div>
                 <div className="service-number">{srv.num}</div>
                 <div className="service-content">
@@ -213,7 +213,7 @@ export default function Home() {
           <div className="label-red" style={{ justifyContent: 'center' }}>DESTINATIONS</div>
           <h2 className="hero-title" style={{ fontSize: '36px', maxWidth: '600px', margin: '0 auto' }}>Top Destinations for Nursing Careers</h2>
 
-          <div className="countries-grid">
+          <div className="countries-grid mobile-card-track" role="region" aria-label="Destinations" tabIndex={0}>
             {countries.map((c, i) => (
               <div key={i} className="country-card" style={{ opacity: c.name === 'Germany' ? 1 : 0.7, position: 'relative' }}>
                 <div className="country-number">{c.num}</div>

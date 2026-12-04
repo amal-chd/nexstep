@@ -3,7 +3,7 @@ import { leadership } from '@/lib/leadership';
 
 export default function LeadershipGrid({ nameHeading: NameHeading = 'h2' }) {
   return (
-    <div className="leadership-grid">
+    <div className="leadership-grid mobile-card-track" role="region" aria-label="Leadership profiles" tabIndex={0}>
       {leadership.map(({ name, role, detail, portrait, portraitPosition }) => (
         <article key={name} className="page-card leadership-card">
           <div className="leadership-portrait">
@@ -11,7 +11,7 @@ export default function LeadershipGrid({ nameHeading: NameHeading = 'h2' }) {
               src={portrait}
               alt=""
               fill
-              sizes="(max-width: 600px) min(100vw, 360px), (max-width: 1040px) 50vw, (max-width: 1210px) 25vw, 275px"
+              sizes="(max-width: 768px) min(82vw, 320px), (max-width: 1040px) 50vw, (max-width: 1210px) 25vw, 275px"
               style={{ objectPosition: portraitPosition }}
             />
           </div>

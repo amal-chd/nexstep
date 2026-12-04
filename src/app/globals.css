@@ -449,12 +449,6 @@ body.nav-open .chatbot-container {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 768px) {
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* About Us */
 .about {
   padding: 80px 0 0;
@@ -592,13 +586,6 @@ body.nav-open .chatbot-container {
   }
 }
 
-@media (max-width: 600px) {
-  .leadership-grid {
-    grid-template-columns: minmax(0, 360px);
-    justify-content: center;
-  }
-}
-
 /* Stats Bar */
 .stats-bar {
   background-color: var(--bg-dark);
@@ -727,12 +714,6 @@ body.nav-open .chatbot-container {
     gap: 40px 20px;
   }
 }
-@media (max-width: 600px) {
-  .countries-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* FAQ Section */
 .faq-section {
   padding: 80px 0;
