@@ -331,10 +331,10 @@ export default function Home() {
       {/* 8. BLOG SECTION */}
       <section className="section bg-secondary home-blog">
         <div className="container">
-          <div className="label-red" style={{ justifyContent: 'center' }}>INSIGHTS & GUIDES</div>
+          <div id="home-insights-label" className="label-red" style={{ justifyContent: 'center' }}>INSIGHTS & GUIDES</div>
           <h2 className="hero-title" style={{ fontSize: '36px', textAlign: 'center', marginBottom: '40px' }}>Latest News & Articles<br />From Our Blog</h2>
 
-          <div className="home-blog-grid">
+          <div className="home-blog-grid mobile-card-track" role="region" aria-labelledby="home-insights-label" tabIndex={0}>
             {blogs.map((b) => (
               <article key={b.id} className="article-card">
                 <div style={{ position: 'relative' }}>

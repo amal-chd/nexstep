@@ -1051,8 +1051,7 @@ textarea.form-field {
     min-height: 188px;
   }
 
-  .home-contact-grid,
-  .home-blog-grid {
+  .home-contact-grid {
     grid-template-columns: 1fr;
   }
 
