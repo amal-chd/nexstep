@@ -91,50 +91,41 @@ button, input, select, textarea {
   --logo-size: var(--logo-base-size);
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--logo-size) * 0.22);
-  color: var(--brand-navy);
+  gap: calc(var(--logo-size) * 0.18);
+  color: #11131c;
   white-space: nowrap;
 }
 
-.brand-logo img {
+.brand-emblem {
   display: block;
   flex: none;
-  width: var(--logo-size);
   height: var(--logo-size);
+  aspect-ratio: 168 / 240;
+  background: currentColor;
+  mask: url('/images/brand/emblem.svg') center / contain no-repeat;
 }
 
 .brand-logo-dark {
-  color: var(--brand-cream);
-}
-
-.brand-logo-dark img {
-  border-radius: 50%;
-  outline: 1px solid var(--text-muted);
-  outline-offset: -1px;
+  color: #f2ebda;
 }
 
 .brand-wordmark {
-  display: grid;
-  gap: calc(var(--logo-size) * 0.07);
-  line-height: 1;
+  display: block;
+  height: calc(var(--logo-size) * 0.76);
+  width: auto;
+  flex: none;
 }
 
 .brand-name {
-  font-family: var(--font-heading);
-  font-size: calc(var(--logo-size) * 0.48);
-  font-weight: 800;
-  letter-spacing: 0.015em;
+  fill: currentColor;
 }
 
 .brand-region {
-  color: var(--brand-taupe);
-  font-size: max(9px, calc(var(--logo-size) * 0.21));
-  font-weight: 700;
-  letter-spacing: 0.34em;
+  fill: #20263e;
 }
 
 .brand-logo-dark .brand-region {
-  color: var(--text-muted);
+  fill: #c6c1bd;
 }
 
 @media (max-width: 600px) {
